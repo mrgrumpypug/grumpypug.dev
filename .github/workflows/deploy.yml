@@ -5,30 +5,26 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v5
       - run: npm ci
+      - run: npm run test:publishing
       - run: npm run build
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_URL: https://grumpypug.dev
           ALLOW_GPTBOT: ${{ vars.ALLOW_GPTBOT }}
           PUBLIC_REMARK_ENABLED: ${{ vars.PUBLIC_REMARK_ENABLED }}
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
@@ -41,17 +37,20 @@ jobs:
           PUBLIC_GITHUB_SPONSORS_URL: ${{ vars.PUBLIC_GITHUB_SPONSORS_URL }}
           PUBLIC_KOFI_URL: ${{ vars.PUBLIC_KOFI_URL }}
           PUBLIC_PATREON_URL: ${{ vars.PUBLIC_PATREON_URL }}
-      - name: Verify private Pages visibility
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -o pipefail
-          gh api "repos/$GITHUB_REPOSITORY/pages" | jq -es 'length == 1 and .[0].public == false' > /dev/null || {
-            echo "::error::Private GitHub Pages visibility must be confirmed before deploying."
-            exit 1
-          }
-      - uses: actions/upload-pages-artifact@v3
+      - name: Check out the public publishing repository
+        uses: actions/checkout@v4
         with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          repository: mrgrumpypug/grumpypug-pages
+          ref: main
+          path: published
+          ssh-key: ${{ secrets.PAGES_DEPLOY_KEY }}
+      - name: Publish static files
+        run: |
+          rsync -a --delete --exclude=.git/ dist/ published/
+          cd published
+          printf '%s\n' grumpypug.dev > CNAME
+          touch .nojekyll
+          git add --all
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="grumpypug publisher" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish grumpypug.dev"
+          git push origin HEAD:main

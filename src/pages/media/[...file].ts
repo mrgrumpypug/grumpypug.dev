@@ -3,6 +3,7 @@ import { join, relative, sep } from "node:path";
 
 const root = "src/assets/media";
 export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
   const files = [];
   async function visit(dir: string) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
