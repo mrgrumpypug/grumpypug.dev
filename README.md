@@ -20,7 +20,7 @@ Comments are off by default. To enable them, provision a self-hosted Remark42 in
 
 ## GitHub Pages
 
-Select GitHub Actions as the repository's Pages source. Run the included **Deploy static engineering hub** workflow to build and deploy `dist/`. The workflow reads the configured Pages origin and base path, including repository-prefixed deployments. For another static host, set `SITE_URL` and `BASE_PATH` when needed. The default origin is `https://grumpypug.dev`. Domain registration, DNS and the Remark42 service are managed separately.
+Set GitHub Pages in the public publishing repository to deploy from the root of `main`. Set the custom domain to `grumpypug.dev`. Keep the Astro source, CMS configuration and `PAGES_DEPLOY_KEY` secret in the private content repository.
 
 ## Companion tools
 
