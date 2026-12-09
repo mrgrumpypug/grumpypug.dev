@@ -9,6 +9,9 @@ const bootstrap = await fs.readFile(
   "utf8",
 );
 const digest = createHash("sha256").update(bootstrap).digest("base64");
+const robotsMeta = process.env.ENABLE_SEARCH_INDEXING === "true"
+  ? ""
+  : '<meta name="robots" content="noindex, nofollow">';
 async function secure(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -41,7 +44,7 @@ async function secure(dir) {
     html = html.replace(
       /<head(?:\s[^>]*)?>/i,
       (match) =>
-        match +
+        match + robotsMeta +
         '<meta http-equiv="Content-Security-Policy" content="' +
         policy +
         '">',

@@ -12,6 +12,10 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
+  if (process.env.ENABLE_SEARCH_INDEXING !== "true") {
+    console.log("Search indexing is disabled. No URLs submitted.");
+    process.exit(0);
+  }
   const base = (process.env.BASE_PATH || "").replace(/\/$/, "");
   const site = new URL(
     base + "/",
@@ -20,7 +24,7 @@ if (
   const key = (
     await readFile(
       new URL(
-        "../public/92ed81247c72414ca52e175896ef53ed.txt",
+        "./indexnow-key.txt",
         import.meta.url,
       ),
       "utf8",

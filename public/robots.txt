@@ -1,17 +1,10 @@
+# Search engines need to read the HTML to see its noindex directive.
 User-agent: Googlebot
 User-agent: Bingbot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: Claude-SearchBot
-User-agent: ClaudeBot
-User-agent: PerplexityBot
-User-agent: Applebot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
+Disallow: /
+Allow: /$
+Allow: /*/$
+Allow: /*.html$
 
 User-agent: *
-Allow: /
-
-Sitemap: https://grumpypug.dev/sitemap-index.xml
+Disallow: /

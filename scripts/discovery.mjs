@@ -64,32 +64,27 @@ for (const filename of media) {
   await copyFile(source, destination);
 }
 await generateOg(pages, dist);
-const sitemap = Object.keys(hashes)
-  .sort()
-  .map(
-    (p) => "<url><loc>" + absolute(p).replaceAll("&", "&amp;") + "</loc></url>",
-  )
-  .join("\n");
-await writeFile(
-  join(dist, "sitemap.xml"),
-  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    sitemap +
-    "</urlset>",
-);
-await writeFile(
-  join(dist, "sitemap-index.xml"),
-  '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>' +
-    absolute("sitemap.xml") +
-    "</loc></sitemap></sitemapindex>",
-);
-const robots = (await readFile("public/robots.txt", "utf8")).replace(
-  /^Sitemap:.*$/m,
-  "Sitemap: " + absolute("sitemap-index.xml"),
-);
-await writeFile(
-  join(dist, "robots.txt"),
-  process.env.ALLOW_GPTBOT === "false"
-    ? robots.replace("GPTBot\nAllow", "GPTBot\nDisallow")
-    : robots,
-);
+if (process.env.ENABLE_SEARCH_INDEXING === "true") {
+  const sitemap = Object.keys(hashes)
+    .sort()
+    .map(
+      (p) => "<url><loc>" + absolute(p).replaceAll("&", "&amp;") + "</loc></url>",
+    )
+    .join("\n");
+  await writeFile(
+    join(dist, "sitemap.xml"),
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      sitemap +
+      "</urlset>",
+  );
+  await writeFile(
+    join(dist, "sitemap-index.xml"),
+    '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>' +
+      absolute("sitemap.xml") +
+      "</loc></sitemap></sitemapindex>",
+  );
+  const key = (await readFile(new URL("./indexnow-key.txt", import.meta.url), "utf8")).trim();
+  await writeFile(join(dist, key + ".txt"), key + "\n");
+  await writeFile(join(dist, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + absolute("sitemap-index.xml") + "\n");
+}
 await writeFile(join(dist, "publication-hashes.json"), JSON.stringify(hashes));

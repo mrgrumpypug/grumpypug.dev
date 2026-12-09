@@ -34,7 +34,7 @@ The Astro loader and MCP publisher share the Zod definitions in `src/content/con
 
 ## Feeds and discovery
 
-The site publishes full-content RSS at `/rss.xml` and under each collection, JSON Feed at `/feed.json`, and machine-readable Markdown at `/llms.txt`, `/llms-full.txt` and `/<collection>/<slug>.md`. The build emits page-specific JSON-LD, sharing cards and a sitemap index. Set the repository variable `ALLOW_GPTBOT=false` to disallow GPTBot on the next build.
+The site publishes full-content RSS at `/rss.xml` and under each collection, JSON Feed at `/feed.json`, and machine-readable Markdown at `/llms.txt`, `/llms-full.txt` and `/<collection>/<slug>.md`. The preview build emits page-specific JSON-LD and sharing cards. It sets `noindex, nofollow` on HTML, blocks general crawlers and lets Googlebot and Bingbot read HTML to see that directive, and omits the sitemaps and IndexNow verification file. Search indexing requires explicit opt-in via the build environment variable `ENABLE_SEARCH_INDEXING=true`.
 
 Add approved RSS or Atom sources to the `feeds` array in `feeds.config.json`. Each item accepts a URL string or an object with `url`, `collection` (log or wiki), and optional frontmatter `defaults`. For example, an entry can use `{"url":"https://example.org/releases.atom","collection":"wiki","defaults":{"tags":["Releases"]}}`. The checked-in list starts empty. Run `npm run ingest` to prepare local entries. The scheduled GitHub workflow carries entries forward in a draft PR and deduplicates by source identifier or URL. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so it can open the draft.
 
