@@ -3,8 +3,12 @@ import { categories, researchTypes } from "./src/content/config";
 
 const text = (label: string, required = false) =>
   fields.text({ label, validation: { isRequired: required } });
-const list = (label: string) =>
-  fields.array(text("Value", true), { label, itemLabel: (p) => p.value });
+const list = (label: string, min = 0) =>
+  fields.array(text("Value", true), { label, validation: { length: { min } }, itemLabel: (p) => p.value });
+const pathPattern = /^\/(?!\/)[^\\]*$/;
+const webPattern = /^https?:\/\/[^\s/]+(?:[/?#][^\s]*)?$/i;
+const link = (label: string, regex: RegExp) =>
+  fields.text({ label, validation: { pattern: { regex: new RegExp("^$|" + regex.source, regex.flags), message: "Enter a valid path or URL for this field." } } });
 const date = (label: string, required = false) =>
   fields.date({ label, validation: { isRequired: required } });
 const choice = (label: string, values: readonly string[]) =>
@@ -27,8 +31,8 @@ const common = {
   tags: list("Tags"),
   date: date("Published"),
   updatedDate: date("Last modified"),
-  sourceUrl: text("Source URL"),
-  canonicalUrl: text("Canonical URL"),
+  sourceUrl: link("Source URL", webPattern),
+  canonicalUrl: link("Canonical URL", webPattern),
   sourceGuid: text("Source GUID"),
   body: fields.markdoc({ label: "Body", extension: "md" }),
 };
@@ -59,8 +63,8 @@ export default config({
         }),
         action: text("Action label", true),
         icon: text("Icon", true),
-        thumbnail: text("Thumbnail path"),
-        destination: text("Destination"),
+        thumbnail: link("Thumbnail path", pathPattern),
+        destination: link("Destination", pathPattern),
       },
     }),
     wiki: collection({
@@ -77,7 +81,7 @@ export default config({
         ...common,
         ...note,
         category: choice("Category", categories),
-        thumbnail: text("Thumbnail path"),
+        thumbnail: link("Thumbnail path", pathPattern),
       },
     }),
     research: collection({
@@ -90,13 +94,13 @@ export default config({
           label: "Year",
           validation: { isRequired: true },
         }),
-        authors: list("Authors"),
+        authors: list("Authors", 1),
         status: text("Status", true),
         venue: text("Venue", true),
         type: choice("Type", researchTypes),
-        pdf: text("PDF"),
+        pdf: link("PDF", /^(?:\/(?!\/)[^\\]*|https?:\/\/[^\s/]+(?:[/?#][^\s]*)?)$/i),
         doi: text("DOI"),
-        researchGate: text("ResearchGate URL"),
+        researchGate: link("ResearchGate URL", webPattern),
       },
     }),
   },

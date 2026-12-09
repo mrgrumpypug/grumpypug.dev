@@ -25,7 +25,8 @@ export async function getStaticPaths() {
   for (const entry of entries) {
     const { id, collection, data } = entry;
     const slug = collection + "/" + id;
-    const url = absolute(data.destination || "/" + slug + "/");
+    const destination = collection === "projects" ? data.destination : undefined;
+    const url = absolute(destination || "/" + slug + "/");
     const raw = absolute("/" + slug + ".md");
     const markdown =
       "# " +

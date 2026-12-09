@@ -8,7 +8,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "node web/scripts/validate.mjs && astro build && node scripts/policy.mjs && node scripts/discovery.mjs",
     "preview": "astro preview --host 0.0.0.0",
-    "cms": "node scripts/local-cms.mjs",
+    "cms": "cross-env ASTRO_CMS=true astro dev --host 127.0.0.1",
     "publisher": "tsx mcp/grumpypug-mcp/server.ts",
     "ingest": "node scripts/ingest.mjs",
     "test:publishing": "node --import tsx --test scripts/publishing.test.mjs"
@@ -37,8 +37,13 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.4",
     "@types/express": "5.0.6",
     "@types/node": "22.20.7",
+    "cross-env": "10.1.0",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
   }
 }

@@ -4,17 +4,13 @@ import { join, relative, dirname, sep } from "node:path";
 import { parse } from "parse5";
 import { generateOg } from "./og.mjs";
 
-const dist = "dist",
-  base = (process.env.BASE_PATH || "").replace(/\/$/, "");
-const site = new URL(
-  base + "/",
-  process.env.SITE_URL || "https://grumpypug.dev",
-);
+const dist = "dist";
+const site = new URL("https://grumpypug.dev");
 const absolute = (route) => new URL(route.replace(/^\//, ""), site).href;
 const pages = [],
   hashes = {};
 const media = new Set();
-const mediaPrefix = base + "/media/";
+const mediaPrefix = "/media/";
 function collectMedia(node, pageUrl) {
   for (const { name, value } of node.attrs || []) {
     if (!["src", "href", "poster", "srcset"].includes(name)) continue;
