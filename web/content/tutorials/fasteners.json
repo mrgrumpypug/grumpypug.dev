@@ -1,0 +1,44 @@
+{
+  "id": "fasteners",
+  "title": "Locate the fasteners",
+  "app": "Blender",
+  "description": "Find the bolt head, its socket and the seat beneath it.",
+  "steps": [
+    {
+      "id": "head",
+      "title": "Select the bolt head",
+      "why": "The head holds the flange against its mating part.",
+      "shortcut": "LMB",
+      "target": {
+        "x": 0.3866,
+        "y": 0.64436,
+        "w": 0.0675,
+        "h": 0.09411
+      }
+    },
+    {
+      "id": "socket",
+      "title": "Find the drive socket",
+      "why": "The hexagonal recess is where the driver engages the fastener.",
+      "shortcut": "Numpad .",
+      "target": {
+        "x": 0.3866,
+        "y": 0.6215,
+        "w": 0.03888,
+        "h": 0.04168
+      }
+    },
+    {
+      "id": "seat",
+      "title": "Inspect the bolt seat",
+      "why": "The seat transfers the clamping force into the flange face.",
+      "shortcut": "3",
+      "target": {
+        "x": 0.4028,
+        "y": 0.68671,
+        "w": 0.054,
+        "h": 0.04369
+      }
+    }
+  ]
+}

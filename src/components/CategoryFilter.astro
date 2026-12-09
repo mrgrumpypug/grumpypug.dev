@@ -1,0 +1,9 @@
+---
+const {choices,label}=Astro.props;
+---
+<fieldset class="filter-strip" data-filter-controls hidden>
+  <legend class="sr-only">{label}</legend>
+  {["All",...choices].map((choice,i)=><label class="filter-pill">
+    <input type="radio" name="category" value={i?choice:""} checked={!i}/><span>{choice}</span>
+  </label>)}
+</fieldset>

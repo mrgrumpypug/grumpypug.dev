@@ -1,0 +1,10 @@
+---
+import {path} from "../site";
+const {thumbnail, fallback = "orchestration", label = "", eager = false} = Astro.props;
+const src = path(thumbnail || "/studies/" + fallback + ".svg");
+---
+<div class="study-media">
+  {/\.webm(?:$|[?#])/i.test(src)
+    ? <video data-study-video muted loop playsinline preload="metadata" aria-label={label || "Project preview"}><source src={src} type="video/webm"/></video>
+    : <img src={src} alt={label} loading={eager ? "eager" : "lazy"} decoding="async" />}
+</div>

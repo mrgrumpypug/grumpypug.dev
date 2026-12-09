@@ -1,0 +1,12 @@
+---
+import {getCollection} from "astro:content";
+import Base from "../../layouts/BaseLayout.astro";
+import {path} from "../../site";
+export async function getStaticPaths() {
+  const entries=await getCollection("log");
+  return entries.filter(e=>e.id==="local-first-feedback").map(entry=>({params:{slug:entry.id},props:{entry}}));
+}
+const {entry}=Astro.props;
+const target=path("/log/"+entry.id+"/");
+---
+<Base title={entry.data.title} section="Log" redirectTo={target}><p class="crumb"><a href={target}>Continue to {entry.data.title}</a></p></Base>

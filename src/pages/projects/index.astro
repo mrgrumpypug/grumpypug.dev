@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import StudyMedia from "../../components/StudyMedia.astro";
+import {projectList} from "../../data/projects";
+import {path} from "../../site";
+const projects = await projectList();
+const studies: Record<string,string> = {"genie-3d":"genie",brickgenius:"brick","overlay-lab":"overlay",architecture:"orchestration"};
+---
+<Base title="Projects" section="Projects">
+  <section class="section-page">
+    <header class="page-intro"><h1>Projects</h1><p>Desktop tools, geometry research and working prototypes from the notebook.</p></header>
+    <div class="project-gallery">
+      {projects.map((p,i)=><article class:list={["project-tile", {flagship: i===0, strip: !!p.destination}]}>
+        <StudyMedia thumbnail={p.thumbnail} fallback={studies[p.id]} eager={i===0}/>
+        <div class="tile-content">
+          <span class:list={["status-tag",{prototype:p.status==="Prototype"}]}>{p.status}</span>
+          <h2><a href={p.url}>{p.title}</a></h2>
+          <p>{p.description}</p>
+          <ul class="stack-tags" aria-label="Technology stack">{p.stack.map(t=><li>{t}</li>)}</ul>
+          <a class="action-link" href={p.url} aria-label={p.action+" · "+p.title}>{p.action} <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>)}
+    </div>
+  </section>
+  {projects.some(p=>/\.webm(?:$|[?#])/i.test(p.thumbnail||"")) && <script is:inline defer src={path("/js/study-media.js")}></script>}
+</Base>

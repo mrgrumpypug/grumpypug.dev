@@ -1,0 +1,1 @@
+{"name":"grumpypug-mcp","private":true,"type":"module","scripts":{"start":"tsx server.ts"}}

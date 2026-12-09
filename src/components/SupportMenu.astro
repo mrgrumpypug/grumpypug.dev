@@ -1,0 +1,31 @@
+---
+import {supportPlatforms} from '../site';
+import SupportLabel from './SupportLabel.astro';
+import PlatformMark from './PlatformMark.astro';
+import Icon from './Icon.astro';
+const pending=supportPlatforms.filter(p=>!p.url).length;
+---
+<details class="support-menu header-disclosure">
+  <summary class="support-trigger" aria-controls="support-options">
+    <SupportLabel/>
+  </summary>
+  <div id="support-options" class="support-popup">
+    <div class="support-clip"><div class="support-content">
+    <h2>Support the notebook</h2>
+    <ul>
+      {supportPlatforms.map(({label, action, brand, url}) => (
+        <li>{url ? (
+          <a class={'platform-action '+brand} href={url} rel="noopener noreferrer">
+            <PlatformMark name={brand} size={22} colored/>{action}<Icon name="external" size={14}/>
+          </a>
+        ) : (
+          <button class={'platform-action '+brand} type="button" disabled title={label+' link coming soon'}>
+            <PlatformMark name={brand} size={22} colored/>{action}
+          </button>
+        )}</li>
+      ))}
+    </ul>
+    {pending>0 && <p>{pending===supportPlatforms.length?'Support links are coming soon.':'More support links are coming soon.'}</p>}
+    </div></div>
+  </div>
+</details>

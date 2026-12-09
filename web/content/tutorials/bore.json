@@ -1,0 +1,44 @@
+{
+  "id": "bore",
+  "title": "Explore the center bore",
+  "app": "Blender",
+  "description": "Read the opening, its inner wall and the collar lip.",
+  "steps": [
+    {
+      "id": "opening",
+      "title": "Select the bore opening",
+      "why": "The central opening locates the shaft through the coupling.",
+      "shortcut": "LMB",
+      "target": {
+        "x": 0.5,
+        "y": 0.32506,
+        "w": 0.1836,
+        "h": 0.15461
+      }
+    },
+    {
+      "id": "wall",
+      "title": "Inspect the inner wall",
+      "why": "The cylindrical wall defines the fit around the shaft.",
+      "shortcut": "Numpad .",
+      "target": {
+        "x": 0.5486,
+        "y": 0.34523,
+        "w": 0.0459,
+        "h": 0.05042
+      }
+    },
+    {
+      "id": "lip",
+      "title": "Follow the collar lip",
+      "why": "The lip marks the transition between the bore and the outer collar.",
+      "shortcut": "2",
+      "target": {
+        "x": 0.6026,
+        "y": 0.29145,
+        "w": 0.0432,
+        "h": 0.05378
+      }
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+media:
+  input: src/assets/media
+  output: /media
+content:
+- name: projects
+  label: Projects
+  type: collection
+  path: src/content/projects
+  subfolders: true
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: text
+    required: true
+  - name: draft
+    type: boolean
+    default: false
+  - name: tldr
+    type: text
+    label: Two-sentence summary
+  - name: tags
+    type: string
+    list: true
+  - name: date
+    type: date
+  - name: status
+    type: string
+    required: true
+  - name: stack
+    type: string
+    required: true
+    list: true
+  - name: action
+    type: string
+    required: true
+  - name: icon
+    type: string
+    required: true
+  - name: order
+    type: number
+    required: true
+  - name: thumbnail
+    type: image
+  - name: destination
+    type: string
+  - name: updatedDate
+    type: date
+  - name: sourceUrl
+    type: string
+  - name: canonicalUrl
+    type: string
+  - name: sourceGuid
+    type: string
+  - name: body
+    type: rich-text
+- name: wiki
+  label: Wiki
+  type: collection
+  path: src/content/wiki
+  subfolders: true
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: text
+    required: true
+  - name: draft
+    type: boolean
+    default: false
+  - name: tldr
+    type: text
+    label: Two-sentence summary
+  - name: tags
+    type: string
+    list: true
+  - name: date
+    type: date
+    required: true
+  - name: updated
+    type: date
+    required: true
+  - name: version
+    type: string
+    required: true
+  - name: updatedDate
+    type: date
+  - name: sourceUrl
+    type: string
+  - name: canonicalUrl
+    type: string
+  - name: sourceGuid
+    type: string
+  - name: body
+    type: rich-text
+- name: log
+  label: Log
+  type: collection
+  path: src/content/log
+  subfolders: true
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: text
+    required: true
+  - name: draft
+    type: boolean
+    default: false
+  - name: tldr
+    type: text
+    label: Two-sentence summary
+  - name: tags
+    type: string
+    list: true
+  - name: date
+    type: date
+    required: true
+  - name: updated
+    type: date
+    required: true
+  - name: version
+    type: string
+    required: true
+  - name: category
+    type: select
+    required: true
+    options:
+      values:
+      - Deep Dive
+      - Build Log
+      - Opinion
+      - Postmortem
+  - name: thumbnail
+    type: image
+  - name: updatedDate
+    type: date
+  - name: sourceUrl
+    type: string
+  - name: canonicalUrl
+    type: string
+  - name: sourceGuid
+    type: string
+  - name: body
+    type: rich-text
+- name: research
+  label: Research
+  type: collection
+  path: src/content/research
+  subfolders: true
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: text
+    required: true
+  - name: draft
+    type: boolean
+    default: false
+  - name: tldr
+    type: text
+    label: Two-sentence summary
+  - name: tags
+    type: string
+    list: true
+  - name: date
+    type: date
+  - name: year
+    type: number
+    required: true
+  - name: authors
+    type: string
+    required: true
+    list: true
+  - name: venue
+    type: string
+    required: true
+  - name: status
+    type: string
+    required: true
+  - name: type
+    type: select
+    required: true
+    options:
+      values:
+      - Papers
+      - Preprints
+      - Whitepapers / PoCs
+      - Datasets & Tools
+  - name: pdf
+    type: string
+  - name: researchGate
+    type: string
+  - name: doi
+    type: string
+  - name: updatedDate
+    type: date
+  - name: sourceUrl
+    type: string
+  - name: canonicalUrl
+    type: string
+  - name: sourceGuid
+    type: string
+  - name: body
+    type: rich-text

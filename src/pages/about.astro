@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+import settings from "../data/about.json";
+import PugMark from "../assets/pug-mark.svg";
+import { email, profiles, path } from "../site";
+---
+
+<Base title="About" section="About"
+  >
+  <header class="about-banner">
+    <img class="banner-art" src={path(settings.bannerImage || "/studies/terrain.svg")} alt="" fetchpriority="high"/>
+    <div class="shell about-heading">
+      <span class="avatar"><PugMark aria-hidden="true"/></span>
+      <h1>About grumpypug</h1><p>{settings.bio}</p>
+      <div class="quick-links">
+        <a href="#contact">Contact</a>
+        {profiles.filter(p=>p.url || ["GitHub","ORCID"].includes(p.label)).map(p=>p.url ? <a href={p.url} rel="noopener noreferrer">{p.label} ↗</a> : <span aria-disabled="true" title={p.label+" profile pending"}>{p.label}</span>)}
+        <a href={path("/research/#profiles")}>Research profiles</a>
+      </div>
+    </div>
+  </header>
+  <div class="shell"><article class="prose about about-body">
+    <h2>Hardware I can inspect</h2><p>
+      I work on desktop tools that keep models, meshes and intermediate files
+      close to the person using them. Consumer hardware sets a useful
+      constraint. It forces a choice about which work needs a model, which work
+      needs a geometric test, and which work the operator should control.
+    </p>
+    <h2>What I keep here</h2><p>
+      Project pages describe the tools and their development status. Wiki notes
+      record mechanisms worth reproducing. Log entries explain the
+      engineering choices behind them.
+    </p>
+    <h2 id="contact">Contact</h2><p>
+      I prefer asynchronous, written conversations. A short description of the
+      geometry, hardware or failure case is a good starting point.
+    </p>
+    {
+      email ? (
+        <p>
+          <a href={"mailto:" + email} rel="noopener noreferrer">
+            {email}
+          </a>
+        </p>
+      ) : (
+        <p class="contact-pending">Public email address pending.</p>
+      )
+    }
+  </article></div></Base
+>

@@ -1,0 +1,19 @@
+---
+import { path, remarkEnabled } from "../site";
+const thread = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<section class="comments" aria-label="Comments">
+  {
+    remarkEnabled ? (
+      <>
+        <>
+          <div id="remark42" data-thread={thread} />
+          <script is:inline defer src={path("/js/comments.js")} />
+        </>
+      </>
+    ) : (
+      <p>Comments offline — Remark42 endpoint pending</p>
+    )
+  }
+</section>

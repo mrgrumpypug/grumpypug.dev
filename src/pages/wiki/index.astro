@@ -1,0 +1,26 @@
+---
+import {getCollection} from "astro:content";
+import Base from "../../layouts/BaseLayout.astro";
+import WikiSidebar from "../../components/WikiSidebar.astro";
+import WikiSearch from "../../components/WikiSearch.astro";
+import {path,dateLabel} from "../../site";
+const entries=(await getCollection("wiki")).sort((a,b)=>+b.data.updated- +a.data.updated || a.data.title.localeCompare(b.data.title));
+---
+<Base title="Wiki" section="Wiki">
+  <div class="wiki-index section-page">
+    <div class="wiki-intro">
+      <header class="page-intro"><h1>Wiki</h1><p>Working notes on geometry, local inference and verifiable software.</p></header>
+      <WikiSearch/>
+    </div>
+    <WikiSidebar/>
+    <section class="wiki-results" aria-labelledby="updated-heading">
+      <div class="wiki-chips" aria-label="Active filters"></div>
+      <div class="list-heading"><h2 id="updated-heading">Recently updated</h2><span class="meta-type" data-filter-count role="status"></span></div>
+      {entries.map(({id,data})=><article class="wiki-result" data-note-id={id}>
+        <time class="meta-type" datetime={data.updated.toISOString()}>{dateLabel(data.updated)}</time>
+        <div><h3><a href={path("/wiki/"+id+"/")}>{data.title}</a></h3><p>{data.description}</p><small class="meta-type">{data.tags.join(" / ")}</small></div>
+      </article>)}
+      <p class="empty-state" data-filter-empty hidden>No notes match these filters. Remove a filter or try another keyword.</p>
+    </section>
+  </div>
+</Base>

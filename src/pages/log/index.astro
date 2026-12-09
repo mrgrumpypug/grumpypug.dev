@@ -1,0 +1,25 @@
+---
+import {getCollection} from "astro:content";
+import Base from "../../layouts/BaseLayout.astro";
+import CategoryFilter from "../../components/CategoryFilter.astro";
+import StudyMedia from "../../components/StudyMedia.astro";
+import {path,dateLabel,readMinutes} from "../../site";
+const entries=(await getCollection("log")).sort((a,b)=>+b.data.date- +a.data.date || Number(!!b.data.thumbnail)-Number(!!a.data.thumbnail) || a.id.localeCompare(b.id));
+---
+<Base title="Log" section="Log">
+  <section class="section-page" data-filter-panel>
+    <header class="page-intro"><h1>Log</h1><p>Build notes, decisions and failure cases from the workbench.</p></header>
+    <CategoryFilter label="Filter log by category" choices={["Deep Dive","Build Log","Opinion","Postmortem"]}/>
+    {entries.map(({id,data,body},i)=><article class={i===0?"log-lead":"log-row"} data-filter-item={JSON.stringify([data.category])}>
+      <time class="meta-type" datetime={data.date.toISOString()}>{dateLabel(data.date)}</time>
+      <div class="log-text"><span class="type-tag">{data.category}</span>
+        <h2><a href={path("/log/"+id+"/")}>{data.title}</a></h2>
+        <p>{data.description}</p>
+      </div>
+      <span class="meta-type log-minutes">{readMinutes(body)} min read</span>
+      {i===0 && data.thumbnail && <StudyMedia thumbnail={data.thumbnail} eager/>}
+    </article>)}
+    <p class="empty-state" data-filter-empty hidden>No entries in this category yet.</p>
+  </section>
+  <script is:inline defer src={path("/js/index-filters.js")}></script>
+</Base>

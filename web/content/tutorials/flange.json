@@ -1,0 +1,44 @@
+{
+  "id": "flange",
+  "title": "Inspect the flange",
+  "app": "Blender",
+  "description": "Identify the collar, the mounting face and the outer rim.",
+  "steps": [
+    {
+      "id": "collar",
+      "title": "Find the raised collar",
+      "why": "The collar locates the mating part around the centerline.",
+      "shortcut": "Numpad .",
+      "target": {
+        "x": 0.5,
+        "y": 0.51328,
+        "w": 0.0972,
+        "h": 0.08066
+      }
+    },
+    {
+      "id": "face",
+      "title": "Select the mounting face",
+      "why": "This flat surface seats against the matching flange.",
+      "shortcut": "3",
+      "target": {
+        "x": 0.6026,
+        "y": 0.65041,
+        "w": 0.0648,
+        "h": 0.05378
+      }
+    },
+    {
+      "id": "rim",
+      "title": "Trace the outer rim",
+      "why": "The outer rim defines the boundary of the mounting face.",
+      "shortcut": "2",
+      "target": {
+        "x": 0.6674,
+        "y": 0.74183,
+        "w": 0.054,
+        "h": 0.05378
+      }
+    }
+  ]
+}

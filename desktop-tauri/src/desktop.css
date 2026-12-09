@@ -1,0 +1,25 @@
+:root {
+  --paper: #fafaf7;
+  --ink: #20231f;
+  --muted: #596058;
+  --line: #d8dbd3;
+  --accent: #b74724;
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: transparent;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.native-canvas, .native-hud { position: relative; width: 100vw; height: 100vh; }
+.native-canvas { overflow: hidden; }
+.native-hud { background: var(--paper); border: 1px solid var(--line); overflow: auto; }
+.native-hud header, .native-actions { display: flex; padding: 8px; align-items: center; justify-content: space-between; gap: 8px; }
+.native-hud header { border-bottom: 1px solid var(--line); }
+.native-hud header button, .native-actions button, .native-hud section > button { border: 1px solid var(--line); border-radius: 4px; background: var(--paper); padding: 6px 10px; }
+.native-hud header button:first-child { cursor: move; user-select: none; font-weight: 600; letter-spacing: -.03em; border: 0; }
+.native-hud > .gp-step, .native-hud > section { padding: 14px; }
+.native-hud h2 { font-size: 19px; }
+.native-hud p { font-size: 14px; line-height: 1.6; }
+.native-bubble { position: relative; height: calc(100% - 48px); }

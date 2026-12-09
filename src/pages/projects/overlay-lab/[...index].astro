@@ -1,0 +1,61 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../../layouts/BaseLayout.astro";
+import { path } from "../../../site";
+import faq from "../../../../web/content/faq.json";
+import Mechanics from "../../../../web/content/architecture.md";
+import Releases from "../../../../web/content/changelog.md";
+export async function getStaticPaths() {
+  const entry = await getEntry("projects", "overlay-lab");
+  return entry ? [{ params: { index: undefined }, props: { entry } }] : [];
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry!);
+---
+
+<Base
+  title="Overlay Lab"
+  section="Projects" entry={entry}
+  description={entry!.data.description}
+>
+  <div class="crumb">
+    <a href={path("/")}>grumpypug</a> / <a href={path("/projects/")}>Projects</a
+    > / Overlay Lab
+  </div>
+  <header class="lab-intro">
+    <div class="lab-name">
+      <h1 class="lab-title">Overlay Lab</h1><span class="status-tag"
+        >Interactive prototype</span>
+    </div><div class="standfirst"><Content /></div>
+  </header>
+  <div id="overlay-project" class="lab-host">
+    <noscript
+      >Enable JavaScript to annotate the viewport and run the sample tutorials.</noscript>
+  </div>
+  <section class="lab-notes">
+    <details>
+      <summary>Architecture note</summary><article class="prose">
+        <Mechanics />
+      </article>
+    </details><details>
+      <summary>Sandbox questions</summary>{
+        faq.map(({ q, a }) => (
+          <div>
+            <>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </>
+          </div>
+        ))
+      }
+    </details><details>
+      <summary>Prototype changelog</summary><article class="prose">
+        <Releases />
+      </article>
+    </details>
+  </section>
+  <script>
+    import { mountLab } from "../../../../web/src/Lab.jsx";
+    mountLab(document.getElementById("overlay-project"));
+  </script>
+</Base>
