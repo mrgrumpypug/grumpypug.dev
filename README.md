@@ -20,7 +20,7 @@ Comments are off by default. To enable them, provision a self-hosted Remark42 in
 
 ## GitHub Pages
 
-Set GitHub Pages in the public publishing repository to deploy from the root of `main`. Set the custom domain to `grumpypug.dev`. Keep the Astro source, CMS configuration and `PAGES_DEPLOY_KEY` secret in the private content repository.
+The production site builds as static files in `dist/` for https://grumpypug.dev.
 
 ## Companion tools
 
@@ -28,7 +28,7 @@ Set GitHub Pages in the public publishing repository to deploy from the root of 
 
 ## Editors and publishing
 
-Open the content repository in Pages CMS with GitHub OAuth to edit Projects, Wiki, Log, Research and media from a phone or desktop. The repository's `.pages.yml` defines the editing fields. Uploaded images live in `src/assets/media/` and appear under `/media/` when linked from a published page. To edit the same Markdown files locally, run `npm run cms` and open `http://127.0.0.1:4321/keystatic/`. The local editor and its write API are included only in that development command.
+To edit the Markdown collections locally, run `npm run cms` and open `http://127.0.0.1:4321/keystatic/`. The local editor and its write API are included only in that development command. Uploaded media appear under `/media/` when linked from a published page.
 
 The Astro loader and MCP publisher share the Zod definitions in `src/content/config.ts`. Preserve existing slugs when editing. New content can include a two-sentence `tldr`, tags, source and canonical URLs. The publisher setup is in [mcp/grumpypug-mcp/README.md](mcp/grumpypug-mcp/README.md). Editorial instructions are in [skills/grumpypug-publisher/SKILL.md](skills/grumpypug-publisher/SKILL.md).
 
@@ -38,4 +38,4 @@ The site publishes full-content RSS at `/rss.xml` and under each collection, JSO
 
 Add approved RSS or Atom sources to the `feeds` array in `feeds.config.json`. Each item accepts a URL string or an object with `url`, `collection` (log or wiki), and optional frontmatter `defaults`. For example, an entry can use `{"url":"https://example.org/releases.atom","collection":"wiki","defaults":{"tags":["Releases"]}}`. The checked-in list starts empty. Run `npm run ingest` to prepare local entries. The scheduled GitHub workflow carries entries forward in a draft PR and deduplicates by source identifier or URL. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so it can open the draft.
 
-Merging to main builds the site in this private repository. A repository-scoped deploy key publishes the generated files to mrgrumpypug/grumpypug-pages. GitHub Pages serves the main branch of that repository at https://grumpypug.dev. IndexNow submissions are disabled. Run `npm run test:publishing` to exercise feed conversion, deduplication, publishing modes and URL selection locally.
+Run `npm run test:publishing` to exercise feed conversion, deduplication, publishing modes and URL selection locally.
