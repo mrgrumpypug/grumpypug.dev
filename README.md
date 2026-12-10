@@ -20,7 +20,9 @@ Comments are off by default. To enable them, provision a self-hosted Remark42 in
 
 ## GitHub Pages
 
-The production site builds as static files in `dist/` for https://grumpypug.dev.
+The private source repository builds and checks the static site. Pull requests run the build checks. Pushes to `main` and manual runs on `main` also sync the contents of `dist/` to `mrgrumpypug/grumpypug-pages` on `main`. That public repository serves its root through GitHub Pages at https://grumpypug.dev.
+
+Set `PAGES_PUBLISH_TOKEN` as an Actions repository secret here. Use a fine-grained GitHub personal access token limited to `mrgrumpypug/grumpypug-pages` with **Contents: Read and write**. The private repository's default `GITHUB_TOKEN` is scoped to the source repository and cannot publish across repositories. After adding or rotating the secret, run **Build and publish the static site** on `main` from the Actions tab. The workflow keeps search indexing disabled.
 
 ## Companion tools
 
