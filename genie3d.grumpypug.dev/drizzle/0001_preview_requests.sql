@@ -1,0 +1,10 @@
+CREATE TABLE preview_requests (
+  email TEXT PRIMARY KEY COLLATE NOCASE,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  source TEXT NOT NULL,
+  use_case TEXT NOT NULL,
+  collaboration TEXT NOT NULL,
+  notes TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
