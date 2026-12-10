@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Provisional contract authored for the grumpypug sandbox. The supplied studio archive did not include a tutorial schema.",
+  "title": "grumpypug tutorial",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "app", "description", "steps"],
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/text" },
+    "app": { "$ref": "#/$defs/text" },
+    "description": { "$ref": "#/$defs/text" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "why", "shortcut", "target"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" },
+          "why": { "$ref": "#/$defs/text" },
+          "shortcut": { "$ref": "#/$defs/text" },
+          "target": { "$ref": "#/$defs/target" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$" },
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "coordinate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "extent": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+    "target": {
+      "description": "Center x/y measured from the viewport's top left. Width and height are fractions of the entire viewport.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "$ref": "#/$defs/coordinate" },
+        "y": { "$ref": "#/$defs/coordinate" },
+        "w": { "$ref": "#/$defs/extent" },
+        "h": { "$ref": "#/$defs/extent" }
+      }
+    }
+  }
+}

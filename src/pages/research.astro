@@ -1,0 +1,39 @@
+---
+import {getCollection} from "astro:content";
+import Base from "../layouts/BaseLayout.astro";
+import CategoryFilter from "../components/CategoryFilter.astro";
+import {path,profiles} from "../site";
+const publications=(await getCollection("research")).sort((a,b)=>b.data.year-a.data.year || a.data.title.localeCompare(b.data.title));
+const kinds=["Papers","Preprints","Whitepapers / PoCs","Datasets & Tools"];
+const local=(url:string)=>url.startsWith("/")?path(url):url;
+function bibText(value:string){return value.replace(/[{}]/g,"").replace(/([%&#_])/g,"\\$1");}
+---
+<Base title="Research & publications" section="Research">
+  <section class="section-page research-page" data-filter-panel>
+    <header class="page-intro"><h1>Research & publications</h1><p>Technical papers, working drafts and tools from the engineering notebook.</p></header>
+    <div class="profile-bar" id="profiles"><strong>Profiles</strong>{profiles.map(p=>p.url?
+      <a href={p.url} rel="noopener noreferrer">{p.label} ↗</a>:
+      <span title={p.label+" profile pending"}>{p.label}</span>)}</div>
+    <CategoryFilter label="Filter publications by type" choices={kinds}/>
+    <p class="publication-note">Sample records for the publication index. The PDFs are draft notes.</p>
+    {publications.map(({id,data:p})=>{
+      const citation="@misc{grumpypug"+p.year+id.replaceAll("-","")+",\n  title = {"+bibText(p.title)+"},\n  author = {"+p.authors.map(bibText).join(" and ")+"},\n  year = {"+p.year+"},\n  note = {"+bibText(p.status+" · "+p.venue)+"}"+(p.doi?",\n  doi = {"+bibText(p.doi)+"}":"")+"\n}";
+      return <article class="pub-row" data-filter-item={JSON.stringify([p.type])}>
+        <span class="pub-year">{p.year}</span>
+        <div class="pub-body"><span class="type-tag">{p.status}</span><h2><a href={path("/research/"+id+"/")}>{p.title}</a></h2><p class="byline">{p.authors.join(", ")} · {p.venue}</p>
+          <details class="abstract"><summary>Abstract</summary><p>{p.description}</p></details>
+          <details class="citation"><summary>BibTeX</summary><pre class="citation-source">{citation}</pre></details>
+        </div>
+        <div class="pub-actions">
+          {p.researchGate?<a href={p.researchGate} rel="noopener noreferrer">ResearchGate ↗</a>:<span title="No ResearchGate record yet">ResearchGate ↗</span>}
+          {p.pdf && <a href={local(p.pdf)} rel="noopener noreferrer" aria-label={"PDF of "+p.title}>PDF</a>}
+          {p.doi?<a href={"https://doi.org/"+p.doi} rel="noopener noreferrer">DOI ↗</a>:<span title="No DOI assigned">DOI</span>}
+          <button type="button" data-copy-citation hidden>Copy BibTeX</button><small role="status"></small>
+        </div>
+      </article>
+    })}
+    <p class="empty-state" data-filter-empty hidden>No publications of this type yet.</p>
+  </section>
+  <script is:inline defer src={path("/js/index-filters.js")}></script>
+  <script is:inline defer src={path("/js/citations.js")}></script>
+</Base>

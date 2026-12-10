@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --bg-canvas: #111110;
+  --bg-surface: #191917;
+  --ink-primary: #EBEAE4;
+  --ink-muted: #8E8D86;
+  --border-hairline: #2A2A27;
+  --accent: #D95D39;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --measure: 65ch;
+  --leading: 1.65;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F7F6F2;
+  --bg-surface: #EFECE6;
+  --ink-primary: #1A1A18;
+  --ink-muted: #63625C;
+  --border-hairline: #DCDAD3;
+  --accent: #C04A28;
+}

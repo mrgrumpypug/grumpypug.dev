@@ -1,0 +1,6 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import {path} from "../../site";
+const target=path("/log/");
+---
+<Base title="Log" section="Log" redirectTo={target}><p class="crumb"><a href={target}>Continue to the Log</a></p></Base>

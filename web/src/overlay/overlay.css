@@ -1,0 +1,124 @@
+.gp-annotation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 72%, var(--paper));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-annotation.drawing {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+.gp-highlight {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid color-mix(in srgb, var(--accent) 67%, var(--paper));
+  border-radius: 50%;
+  min-width: 36px;
+  min-height: 36px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 0 14px var(--accent);
+  cursor: pointer;
+}
+.gp-highlight span {
+  position: absolute;
+  right: -12px;
+  top: -10px;
+  background: var(--accent);
+  color: var(--paper);
+  font:
+    500 12px/1.5 var(--font-mono, monospace);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.gp-step-top,
+.gp-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gp-step-top button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.gp-step-id,
+.gp-step-why {
+  font:
+    500 12px/1.6 var(--font-mono, monospace);
+}
+.gp-step-id {
+  color: var(--accent);
+}
+.gp-step h3 {
+  margin: 12px 0 18px;
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.gp-step p {
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 0.3rem 0 1rem;
+}
+.gp-step-why {
+  color: var(--ink);
+}
+.gp-shortcut {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.gp-shortcut kbd {
+  font:
+    12px var(--font-mono, monospace);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+.gp-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  z-index: 6;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 3px;
+  box-shadow: 0 2px 6px #0002;
+}
+.gp-bubble button {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 28px;
+  padding: 0 5px;
+  font:
+    500 13px var(--font-body, sans-serif);
+  color: inherit;
+  cursor: pointer;
+}
+.gp-bubble button:hover {
+  background: var(--line);
+}
+.gp-bubble .gp-grip {
+  touch-action: none;
+  cursor: grab;
+  color: var(--muted);
+}

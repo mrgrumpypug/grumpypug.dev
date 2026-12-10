@@ -1,0 +1,49 @@
+{
+  "name": "grumpypug",
+  "private": true,
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "node web/scripts/validate.mjs && astro build && node scripts/policy.mjs && node scripts/discovery.mjs",
+    "preview": "astro preview --host 0.0.0.0",
+    "cms": "cross-env ASTRO_CMS=true astro dev --host 127.0.0.1",
+    "publisher": "tsx mcp/grumpypug-mcp/server.ts",
+    "ingest": "node scripts/ingest.mjs",
+    "test:publishing": "node --import tsx --test scripts/publishing.test.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "4.3.14",
+    "@astrojs/node": "9.5.5",
+    "@astrojs/react": "4.4.2",
+    "@citation-js/core": "0.9.0",
+    "@citation-js/plugin-bibtex": "0.9.0",
+    "@keystatic/astro": "6.0.0",
+    "@keystatic/core": "0.6.10",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@resvg/resvg-js": "2.6.2",
+    "astro": "5.18.2",
+    "ipaddr.js": "2.5.0",
+    "js-yaml": "4.3.3",
+    "parse5": "8.1.1",
+    "rss-parser": "3.13.0",
+    "sanitize-html": "2.18.2",
+    "satori": "0.64.3",
+    "tsx": "4.23.15",
+    "turndown": "7.2.5",
+    "undici": "6.29.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.4",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.7",
+    "cross-env": "10.1.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

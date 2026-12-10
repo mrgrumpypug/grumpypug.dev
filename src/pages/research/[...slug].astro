@@ -1,0 +1,19 @@
+---
+import {getCollection,render} from "astro:content";
+import Base from "../../layouts/BaseLayout.astro";
+import {path} from "../../site";
+export async function getStaticPaths(){
+  return (await getCollection("research")).map(entry=>({params:{slug:entry.id},props:{entry}}));
+}
+const {entry}=Astro.props;
+const {Content}=await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.description} section="Research" entry={entry}>
+  <article class="prose">
+    <a class="crumb" href={path("/research/")}>Research</a>
+    <h1>{entry.data.title}</h1>
+    <p class="byline">{entry.data.authors.join(", ")} · {entry.data.year} · {entry.data.status}</p>
+    <p class="standfirst">{entry.data.description}</p>
+    <Content/>
+  </article>
+</Base>

@@ -1,0 +1,46 @@
+---
+import Icon from "./Icon.astro";
+import { projectList } from "../data/projects";
+const projects = await projectList();
+---
+
+<div class="project-index">
+  <div class="index-head" aria-hidden="true">
+    <span>Project</span><span>Status</span><span>Stack</span><span></span>
+  </div>
+  {
+    projects.map((p) => (
+      <article class="project-row">
+        <>
+          <div class="project-detail">
+            <>
+              <span class="project-icon">
+                <Icon name={p.icon} size={22} />
+              </span>
+              <div>
+                <>
+                  <h3>
+                    <a href={p.url}>{p.title}</a>
+                  </h3>
+                  <p>{p.description}</p>
+                </>
+              </div>
+            </>
+          </div>
+          <div class="status-cell">
+            <span class="status-tag">{p.status}</span>
+          </div>
+          <span class="stack">{p.stack.join(" / ")}</span>
+          <a
+            class="row-link"
+            href={p.url}
+            aria-label={p.action + " · " + p.title}
+          >
+            {p.action}
+            <Icon name="external" size={13} />
+          </a>
+        </>
+      </article>
+    ))
+  }
+</div>

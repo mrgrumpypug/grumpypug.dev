@@ -1,0 +1,14 @@
+[
+  {
+    "q": "Does the sandbox connect to Blender?",
+    "a": "The viewport is a browser simulation. The highlighted regions and instructions come from bundled tutorials, so you can try the full interaction without installing Blender."
+  },
+  {
+    "q": "Where does my question go?",
+    "a": "Your question stays in this browser session. A local rule chooses a sample tutorial. Refreshing the page clears your question and annotations."
+  },
+  {
+    "q": "How do I write a tutorial?",
+    "a": "Add a JSON file in web/content/tutorials. Each step needs an instruction, a reason, a shortcut hint and a target rectangle. The build checks each tutorial against the shared schema."
+  }
+]

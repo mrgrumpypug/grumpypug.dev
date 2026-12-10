@@ -1,0 +1,49 @@
+---
+import {getCollection} from "astro:content";
+import WikiFolders from "./WikiFolders.astro";
+import WikiSearch from "./WikiSearch.astro";
+import {wikiFolder} from "../data/wiki";
+import {path} from "../site";
+
+const {active=""} = Astro.props;
+const entries = (await getCollection("wiki")).sort((a,b)=>a.data.title.localeCompare(b.data.title));
+const notes = entries.map(e=>({
+  id:e.id, folder:wikiFolder(e), tags:e.data.tags,
+  text:[e.data.title,e.data.description,...e.data.tags].join(" ").toLowerCase(),
+  dates:[...new Set([e.data.date,e.data.updated].map(d=>d.toISOString().slice(0,10)))],
+}));
+const tags = [...new Set(notes.flatMap(n=>n.tags))].sort();
+---
+<aside class="wiki-sidebar" aria-label="Wiki navigation and filters" data-wiki-index={path("/wiki/")} data-notes={JSON.stringify(notes)}>
+  {active && <WikiSearch/>}
+  <div class="wiki-sections">
+    <details class="wiki-group" data-group="folders">
+      <summary>Folders</summary>
+      <div class="wiki-group-body"><WikiFolders entries={entries} active={active}/></div>
+    </details>
+    <details class="wiki-group" data-group="tags" hidden>
+      <summary>Tags<span class="toolbar-count"> (<span data-tag-total>0</span>)</span></summary>
+      <div class="wiki-group-body">
+        <fieldset class="wiki-tags"><legend class="sr-only">Filter notes by tag</legend>
+          {tags.map(tag=><label><input type="checkbox" value={tag}/><span>{tag}</span><small>{notes.filter(n=>n.tags.includes(tag)).length}</small></label>)}
+        </fieldset>
+        <button type="button" class="clear-tags" hidden>Clear</button>
+      </div>
+    </details>
+    <details class="wiki-group" data-group="calendar" hidden>
+      <summary>Calendar</summary>
+      <div class="wiki-group-body"><div class="wiki-calendar" aria-label="Wiki calendar">
+        <div class="calendar-head">
+          <button type="button" data-shift="-1" aria-label="Previous month">‹</button>
+          <button type="button" data-month aria-pressed="false"></button>
+          <button type="button" data-shift="1" aria-label="Next month">›</button>
+        </div>
+        <div class="calendar-grid" aria-hidden="true">{Array.from("MTWTFSS").map(d=><span>{d}</span>)}</div>
+        <div class="calendar-grid" data-days></div>
+      </div></div>
+    </details>
+  </div>
+</aside>
+<script>
+  import "../wiki-filters.js";
+</script>

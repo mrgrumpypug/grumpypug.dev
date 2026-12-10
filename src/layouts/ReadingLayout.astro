@@ -1,0 +1,64 @@
+---
+import WikiSidebar from "../components/WikiSidebar.astro";
+import Base from "./BaseLayout.astro";
+import Comments from "../components/Comments.astro";
+
+import { path, dateLabel, readMinutes } from "../site";
+const { entry, headings = [] } = Astro.props;
+const wiki = entry.collection === "wiki", log = entry.collection === "log";
+const section = wiki ? "Wiki" : log ? "Log" : "Projects";
+const minutes = readMinutes(entry.body);
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  section={section} entry={entry}
+>
+  <div class="crumb">
+    <a href={path("/")}>grumpypug</a> / <a
+      href={path("/" + entry.collection + "/")}>{section}</a>
+  </div>
+  <div class:list={["reading-grid", { wiki }]}>
+    {wiki && <WikiSidebar active={entry.id}/> }
+    <article class="prose">
+      <header>
+        <h1>{entry.data.title}</h1>{
+          (wiki || log) ? (
+            <div class="article-meta">
+              <>
+                <time datetime={entry.data.date.toISOString()}>
+                  {wiki ? "Created " : ""}{dateLabel(entry.data.date)}
+                </time>
+                <span>{minutes} min read</span>
+                <span>v{entry.data.version}</span>
+                <time datetime={entry.data.updated.toISOString()}>Updated {dateLabel(entry.data.updated)}</time>
+              </>
+            </div>
+          ) : (
+            <div class="article-meta">
+              <>
+                <span>{entry.data.status}</span>
+                <span>{entry.data.stack.join(" / ")}</span>
+              </>
+            </div>
+          )
+        }<p class="standfirst">{entry.data.description}</p>
+      </header><slot />{(wiki || log) && <Comments />}
+    </article>
+    {
+      wiki && (
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <strong>On this page</strong>
+            {headings
+              .filter((h) => h.depth === 2)
+              .map((h) => (
+                <a href={"#" + h.slug}>{h.text}</a>
+              ))}
+          </nav>
+        </aside>
+      )
+    }
+  </div></Base
+>

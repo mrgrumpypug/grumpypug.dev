@@ -1,0 +1,34 @@
+---
+import type {CollectionEntry} from "astro:content";
+import {wikiFolder} from "../data/wiki";
+import {path} from "../site";
+import Icon from "./Icon.astro";
+interface Props {active?:string; entries:CollectionEntry<"wiki">[];}
+const {active="", entries} = Astro.props;
+type Node = {folders: Map<string,Node>, pages: typeof entries};
+const node = ():Node => ({folders:new Map(),pages:[]});
+const root=node();
+for (const entry of entries) {
+  const parts=wikiFolder(entry).split("/").filter(Boolean);
+  let group=root;
+  for (const part of parts) {
+    if (!group.folders.has(part)) group.folders.set(part,node());
+    group=group.folders.get(part)!;
+  }
+  group.pages.push(entry);
+}
+const folderUrl=(key:string)=>path("/wiki/")+"?folder="+encodeURIComponent(key);
+const ordered=(n:Node)=>Array.from(n.folders).sort(([a],[b])=>a.localeCompare(b));
+---
+<nav class="folder-tree" aria-label="Wiki directory">
+  <a class="tree-home" data-folder="" aria-current={!active?"page":undefined} href={path("/wiki/")}>Wiki index</a>
+  {root.pages.map(p=><a aria-current={p.id===active?"page":undefined} href={path("/wiki/"+p.id+"/")}>{p.data.title}</a>)}
+  {ordered(root).map(([name,group])=><details open>
+    <summary><Icon name="folder" size={15}/><a data-folder={name} href={folderUrl(name)}>{name}/</a></summary>
+    {group.pages.map(p=><a aria-current={p.id===active?"page":undefined} href={path("/wiki/"+p.id+"/")}>{p.data.title}</a>)}
+    {ordered(group).map(([sub,child])=><details open>
+      <summary><Icon name="folder" size={15}/><a data-folder={name+"/"+sub} href={folderUrl(name+"/"+sub)}>{sub}/</a></summary>
+      {child.pages.map(p=><a aria-current={p.id===active?"page":undefined} href={path("/wiki/"+p.id+"/")}>{p.data.title}</a>)}
+    </details>)}
+  </details>)}
+</nav>

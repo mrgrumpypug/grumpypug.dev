@@ -1,0 +1,32 @@
+---
+import {path, profiles} from "../site";
+const { title, description, canonical, entry, route } = Astro.props;
+const absolute = (s: string) => new URL(path(s), Astro.site).href;
+const home = absolute("/");
+const person = { "@id": home + "#author" };
+const site = { "@id": home + "#website" };
+const types = {wiki:"TechArticle", log:"BlogPosting", projects:"SoftwareApplication", research:"ScholarlyArticle"};
+const segments = route.split("/").filter(Boolean);
+const crumbs = [{name:"Home",item:home}, ...segments.map((s,i)=>({
+  name: i === segments.length - 1 ? title : s.charAt(0).toUpperCase()+s.slice(1).replaceAll("-"," "),
+  item: absolute("/"+segments.slice(0,i+1).join("/")+"/")
+})).filter((_,i)=>i===0 || i===segments.length-1)];
+const d = entry?.data;
+const record = entry && {
+  "@type":types[entry.collection], "@id":absolute(route)+"#entry", url:canonical,
+  name:d.title, headline:d.title, abstract:d.tldr || d.description, description:d.description,
+  author:d.authors?.map(name=>({"@type":"Person",name})) || person, isPartOf:site,
+  datePublished:d.date?.toISOString() || d.year?.toString(), dateModified:(d.updatedDate || d.updated)?.toISOString(),
+  keywords:[...new Set([...(d.tags||[]), ...(d.stack||[]), ...(d.category?[d.category]:[])])],
+  ...(d.doi || d.researchGate ? {sameAs:[d.doi && "https://doi.org/"+d.doi, d.researchGate].filter(Boolean)}:{}),
+  ...(d.pdf ? {encoding:{"@type":"MediaObject", encodingFormat:"application/pdf",contentUrl:d.pdf.startsWith("/")?absolute(d.pdf):d.pdf}}:{})
+};
+const graph = [
+  {"@type":"Person", ...person, name:"grumpypug",url:absolute("/about/"),sameAs:profiles.map(p=>p.url).filter(Boolean)},
+  {"@type":"WebSite", ...site, name:"grumpypug.dev",url:home,publisher:person},
+  {"@type":"WebPage",url:canonical,name:title,description,isPartOf:site,mainEntity:record?{"@id":record["@id"]}:undefined},
+  {"@type":"BreadcrumbList",itemListElement:crumbs.map((c,i)=>({"@type":"ListItem",position:i+1,...c}))},
+  ...(record?[record]:[])
+];
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c")}/>

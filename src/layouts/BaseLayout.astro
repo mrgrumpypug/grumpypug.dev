@@ -1,0 +1,109 @@
+---
+import "../styles/tokens.css";
+import "../styles/site.css";
+import "../styles/editorial.css";
+import init from "../theme-init.js?raw";
+import PlatformMark from "../components/PlatformMark.astro";
+import ThemeSwitch from "../components/ThemeSwitch.astro";
+import SupportLabel from "../components/SupportLabel.astro";
+import SupportMenu from "../components/SupportMenu.astro";
+import PugMark from "../assets/pug-mark.svg";
+import JsonLd from "../components/JsonLd.astro";
+import Icon from "../components/Icon.astro";
+import { path, accounts, contact, email } from "../site";
+const {
+  title,
+  description = "An independent engineering notebook on local software, geometry and verifiable AI systems.",
+  section = "",
+  redirectTo, entry,
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/,"");
+const pathname = (redirectTo || Astro.url.pathname).replace(/\/?$/,"/");
+const route = (base && pathname.startsWith(base+"/") ? pathname.slice(base.length) : pathname);
+const canonical = entry?.data.canonicalUrl || new URL(path(route), Astro.site).href;
+const image = new URL(path("/og"+route+"card.png"), Astro.site).href;
+const nav = ["Projects", "Wiki", "Log", "Research", "About"];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <script is:inline set:html={init} />
+    <title>
+      {title === "grumpypug.dev" ? title : title + " · grumpypug.dev"}
+    </title><meta name="description" content={description} />
+    {redirectTo && <meta http-equiv="refresh" content={"0;url="+redirectTo} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content={entry ? "article" : "website"}/>
+    <meta property="og:image" content={image}/>
+    <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" content={image}/>
+    <link rel="alternate" type="application/rss+xml" title="grumpypug.dev" href={path("/rss.xml")}/>
+    <link rel="alternate" type="application/feed+json" title="grumpypug.dev" href={path("/feed.json")}/>
+    {entry && <link rel="alternate" type="text/markdown" href={path("/"+entry.collection+"/"+entry.id+".md")}/>}
+    <JsonLd {title} {description} {canonical} {entry} {route}/>
+    <link rel="icon" href={path("/favicon.ico")} sizes="any" />
+    <link rel="icon" href={path("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={path("/apple-touch-icon.png")} />
+    <link rel="manifest" href={path("/site.webmanifest")} />
+    <script is:inline defer src={path("/js/theme.js")}></script>
+  </head><body>
+    <a class="skip-main" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <button type="button" class="drawer-trigger" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="phone-navigation" aria-expanded="false"><Icon name="phoneMenu" size={25}/></button>
+        <a class="wordmark" href={path("/")} aria-label="grumpypug homepage">
+          <PugMark class="pug-mark" aria-hidden="true" focusable="false" />
+          <span>grumpypug</span>
+        </a>
+        <nav class="full-nav" aria-label="Main navigation">
+          {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+        </nav>
+        <details class="small-nav header-disclosure" name="header-disclosures">
+          <summary aria-label="Navigation"><Icon name="menu" size={18}/></summary>
+          <nav aria-label="Main navigation">
+            {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+          </nav>
+        </details>
+        <ThemeSwitch/>
+        <SupportMenu/>
+      </div>
+    </header>
+    <dialog class="phone-drawer" id="phone-navigation" aria-label="Site navigation">
+      <div class="drawer-sheet">
+        <div class="drawer-top">
+          <button class="drawer-close" type="button" aria-label="Close navigation" autofocus><Icon name="close" size={23}/></button>
+        </div>
+        <nav aria-label="Site sections">
+          <a href={path("/")} aria-current={Astro.url.pathname===path("/")?"page":undefined}>Home</a>
+          {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+        </nav>
+        <div class="drawer-preferences"><span>Dark mode</span><ThemeSwitch/></div>
+      </div>
+      <button type="button" class="support-trigger drawer-support" aria-controls="support-options"><SupportLabel/></button>
+    </dialog>
+    <main id="main" class:list={["shell", {"full-bleed-main":section==="About"}]}><slot /></main>
+    <footer class="site-footer shell">
+      <div>
+        <strong>© {new Date().getUTCFullYear()} grumpypug</strong><small
+          >Zero tracking</small>
+      </div>
+      <nav aria-label="Footer">
+        <a class="footer-platform" href={contact} rel="noopener noreferrer"><Icon name="mail" size={14}/>{email?'Email':'Contact'}</a>
+        {accounts.map(({label,url,brand})=>url?(
+          <a class="footer-platform" href={url} rel="noopener noreferrer"><PlatformMark name={brand} size={14}/>{label}</a>
+        ):(
+          <span class="footer-platform" title={label+' link coming soon'}><PlatformMark name={brand} size={14}/>{label}</span>
+        ))}
+      </nav>
+    </footer>
+  </body>
+</html>

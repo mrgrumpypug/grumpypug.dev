@@ -1,0 +1,48 @@
+name: Review inbound feeds
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: feed-review
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Carry forward entries awaiting review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh pr list --base main --head automation/feed-review --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pending" ]; then
+            git fetch origin "refs/pull/$pending/head"
+            while IFS= read -r -d '' file; do
+              [[ "$file" =~ ^src/content/(log|wiki)/[a-z0-9-]+\.md$ ]] || continue
+              if [ ! -e "$file" ]; then git restore --source=FETCH_HEAD --worktree -- "$file"; fi
+            done < <(git diff --name-only -z --diff-filter=A HEAD...FETCH_HEAD -- src/content)
+          fi
+      - run: npm run ingest
+      - run: npm run build
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/feed-review
+          base: main
+          draft: always-true
+          delete-branch: true
+          add-paths: src/content/
+          title: Review imported feed entries
+          commit-message: Prepare feed entries for editorial review
+          body: Review source attribution, tags, summaries and Markdown before merging.

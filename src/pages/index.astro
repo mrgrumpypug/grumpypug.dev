@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/BaseLayout.astro";
+import ProjectIndex from "../components/ProjectIndex.astro";
+import MeshStudy from "../components/MeshStudy.astro";
+import Icon from "../components/Icon.astro";
+import { path, contact, dateLabel } from "../site";
+const notes = [
+  ...(await getCollection("wiki")),
+  ...(await getCollection("log")),
+].sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<Base title="grumpypug.dev">
+  <section class="home-hero">
+    <div class="hero-copy">
+      <h1>Engineering notebook.</h1>
+      <p>
+        I build local-first desktop software, 3D geometry pipelines, and
+        deterministic neuro-symbolic AI systems for consumer hardware.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-link" href={path("/projects/genie-3d/")}
+          >Inspect Genie 3D <Icon name="arrow" size={16} /></a
+        ><a class="contact-link" href={contact} rel="noopener noreferrer"
+          ><Icon name="mail" size={16} />Contact</a>
+      </div>
+    </div><MeshStudy />
+  </section>
+  <section class="project-section">
+    <div class="section-title">
+      <h2>Selected projects</h2><a href={path("/projects/")}
+        >Project index <Icon name="arrow" size={15} /></a>
+    </div><ProjectIndex />
+  </section>
+  <section class="recent">
+    <div class="section-title"><h2>Recent wiki & log</h2></div>
+    {
+      notes.slice(0, 5).map((n) => (
+        <a class="note-row" href={path("/" + n.collection + "/" + n.id + "/")}>
+          <>
+            <time datetime={n.data.date.toISOString()}>
+              {dateLabel(n.data.date)}
+            </time>
+            <strong>{n.data.title}</strong>
+            <span>{n.collection === "wiki" ? "Wiki" : "Log"}</span>
+            <Icon name="external" size={15} />
+          </>
+        </a>
+      ))
+    }
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from "astro:content";
+import Reading from "../../layouts/ReadingLayout.astro";
+export async function getStaticPaths() {
+  const entries = await getCollection("projects");
+  return entries
+    .filter((e) => e.id !== "overlay-lab" && !e.data.destination)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<Reading entry={entry} headings={headings}><Content /></Reading>

@@ -1,0 +1,6 @@
+{
+  "identifier": "overlay",
+  "description": "First-party local overlay windows",
+  "windows": ["overlay-canvas", "overlay-hud"],
+  "permissions": ["core:default"]
+}
