@@ -30,7 +30,7 @@ export default function PreviewAccess() {
     <details ref={details} className="access-details">
       <summary className="pill solid">Request Preview access <span className="expand" aria-hidden="true"/></summary>
       {status === "sent" ? <div className="success" role="status"><h3>Request received.</h3><p>Thank you for sharing your plans. We’ll use your email to contact you about Preview access.</p></div> :
-        <form onSubmit={async event => {
+        <form method="post" action="/api/preview" onSubmit={async event => {
           event.preventDefault();
           if (status === "saving") return;
           const values = Object.fromEntries(new FormData(event.currentTarget));

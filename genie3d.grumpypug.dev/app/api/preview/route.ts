@@ -7,12 +7,13 @@ const reply = (status: number, message: string) =>
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && new URL(request.url).origin !== origin) return reply(403, "Please use the form on this page.");
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply(415, "Expected a JSON request.");
+  const type = request.headers.get("content-type")?.split(";")[0];
+  if (type !== "application/json" && type !== "application/x-www-form-urlencoded") return reply(415, "Unsupported form encoding.");
   if (Number(request.headers.get("content-length")) > 16384) return reply(413, "Request too long.");
   const text = await request.text();
   if (text.length > 16384) return reply(413, "Request too long.");
   let data;
-  try { data = JSON.parse(text); } catch { return reply(400, "Could not read the form."); }
+  try { data = type === "application/json" ? JSON.parse(text) : Object.fromEntries(new URLSearchParams(text)); } catch { return reply(400, "Could not read the form."); }
   if (!data || typeof data !== "object" || Array.isArray(data)) return reply(400, "Invalid form.");
   const field = (key: string) => typeof data[key] === "string" ? data[key].trim() : "";
   const name = field("name"), email = field("email").toLowerCase(), notes = field("notes");
