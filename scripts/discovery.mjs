@@ -33,6 +33,8 @@ async function scan(dir) {
   for (const file of await readdir(dir, { withFileTypes: true })) {
     const filename = join(dir, file.name);
     if (file.isDirectory()) {
+      // English share images are reused by the localized copies.
+      if (dir === dist && ['en', 'cs', 'zh-hans', 'zh-hant'].includes(file.name)) continue;
       await scan(filename);
       continue;
     }

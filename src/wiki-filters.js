@@ -14,8 +14,10 @@ function initialiseWiki(sidebar) {
   const days = calendar.querySelector("[data-days]");
   const chips = document.querySelector(".wiki-chips");
   const rows = new Map([...document.querySelectorAll("[data-note-id]")].map(el => [el.dataset.noteId, el]));
-  const monthFormat = new Intl.DateTimeFormat("en-GB", {month:"short", year:"numeric", timeZone:"UTC"});
-  const dayFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+  const locale = document.documentElement.lang === "en" ? "en-GB" : document.documentElement.lang;
+  const tagLabels = new Map(JSON.parse(sidebar.dataset.tagLabels).map((label, index) => [inputs[index].value, label]));
+  const monthFormat = new Intl.DateTimeFormat(locale, {month:"short", year:"numeric", timeZone:"UTC"});
+  const dayFormat = new Intl.DateTimeFormat(locale, {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
 
   const params = new URLSearchParams(location.search);
   const selected = new Set(params.getAll("tag").filter(tag => inputs.some(input => input.value === tag)));
@@ -58,7 +60,7 @@ function initialiseWiki(sidebar) {
     const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth()+1, 0)).getUTCDate();
     const activeDay = document.activeElement?.dataset.day;
     monthButton.textContent = monthFormat.format(first);
-    monthButton.setAttribute("aria-label", "Filter by " + monthButton.textContent);
+    monthButton.setAttribute("aria-label", sidebar.dataset.filterMonthLabel.replace("{month}", () => monthButton.textContent));
     monthButton.disabled = ![...available].some(d => d.startsWith(month)) && date !== month;
     monthButton.setAttribute("aria-pressed", String(date === month));
     const cells = document.createDocumentFragment();
@@ -88,13 +90,13 @@ function initialiseWiki(sidebar) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = text + " ×";
-      button.setAttribute("aria-label", "Remove " + text + " filter");
+      button.setAttribute("aria-label", sidebar.dataset.removeFilter.replace("{filter}", () => text));
       button.addEventListener("click", () => { remove(); apply(); });
       chips.append(button);
     }
     if (query.value.trim()) add('“' + query.value.trim() + '”', () => {query.value = "";});
     if (folder) add(folder + "/", () => {folder = "";});
-    for (const tag of selected) add(tag, () => selected.delete(tag));
+    for (const tag of selected) add(tagLabels.get(tag), () => selected.delete(tag));
     if (date) {
       const isMonth = date.length === 7;
       const label = (isMonth ? monthFormat : dayFormat).format(new Date((isMonth ? date+"-01" : date)+"T00:00:00Z"));
@@ -121,7 +123,7 @@ function initialiseWiki(sidebar) {
       else if (results) link.removeAttribute("aria-current");
     }
     if (results) {
-      results.querySelector("[data-filter-count]").textContent = visible.size + (visible.size === 1 ? " note" : " notes");
+      results.querySelector("[data-filter-count]").textContent = locale === "en-GB" && visible.size === 1 ? "1 note" : sidebar.dataset.noteCount.replace("{count}", String(visible.size));
       results.querySelector("[data-filter-empty]").hidden = visible.size !== 0;
     }
     renderCalendar(tagged);

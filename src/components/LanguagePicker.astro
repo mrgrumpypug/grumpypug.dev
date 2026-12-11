@@ -1,0 +1,18 @@
+---
+import { path } from "../site";
+const { route } = Astro.props;
+const locales = [
+  ["en", "English"],
+  ["cs", "Čeština"],
+  ["zh-Hans", "简体中文"],
+  ["zh-Hant", "繁體中文"],
+];
+---
+<details class="language-picker">
+  <summary>Language</summary>
+  <ul translate="no">
+    {locales.map(([locale, label]) => (
+      <li><a href={path(`/${locale.toLowerCase()}${route}`)} data-language={locale} aria-current={locale === "en" ? "true" : undefined} lang={locale} hreflang={locale}>{label}</a></li>
+    ))}
+  </ul>
+</details>

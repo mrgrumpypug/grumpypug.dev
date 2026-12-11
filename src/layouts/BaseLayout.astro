@@ -10,6 +10,7 @@ import SupportMenu from "../components/SupportMenu.astro";
 import PugMark from "../assets/pug-mark.svg";
 import JsonLd from "../components/JsonLd.astro";
 import Icon from "../components/Icon.astro";
+import LanguagePicker from "../components/LanguagePicker.astro";
 import { path, accounts, contact, email } from "../site";
 const {
   title,
@@ -22,7 +23,12 @@ const pathname = (redirectTo || Astro.url.pathname).replace(/\/?$/,"/");
 const route = (base && pathname.startsWith(base+"/") ? pathname.slice(base.length) : pathname);
 const canonical = entry?.data.canonicalUrl || new URL(path(route), Astro.site).href;
 const image = new URL(path("/og"+route+"card.png"), Astro.site).href;
-const nav = ["Projects", "Wiki", "Log", "Research", "About"];
+const nav = [
+  { name: "Home", href: path("/") },
+  { name: "Genie3D", href: "https://genie3d.grumpypug.dev/" },
+  ...["Projects", "Wiki", "Log", "Research", "About"].map(name => ({ name, href: path("/" + name.toLowerCase() + "/") })),
+];
+const current = (name: string): "page" | undefined => section === name || (name === "Home" && route === "/") ? "page" : undefined;
 ---
 
 <!doctype html>
@@ -54,6 +60,7 @@ const nav = ["Projects", "Wiki", "Log", "Research", "About"];
     <link rel="icon" href={path("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={path("/apple-touch-icon.png")} />
     <link rel="manifest" href={path("/site.webmanifest")} />
+    {import.meta.env.PROD && <script is:inline src={path("/js/language.js")}></script>}
     <script is:inline defer src={path("/js/theme.js")}></script>
   </head><body>
     <a class="skip-main" href="#main">Skip to content</a>
@@ -65,12 +72,12 @@ const nav = ["Projects", "Wiki", "Log", "Research", "About"];
           <span>grumpypug</span>
         </a>
         <nav class="full-nav" aria-label="Main navigation">
-          {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+          {nav.map(({name, href}) => <a href={href} aria-current={current(name)}>{name}</a>)}
         </nav>
         <details class="small-nav header-disclosure" name="header-disclosures">
           <summary aria-label="Navigation"><Icon name="menu" size={18}/></summary>
           <nav aria-label="Main navigation">
-            {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+            {nav.map(({name, href}) => <a href={href} aria-current={current(name)}>{name}</a>)}
           </nav>
         </details>
         <ThemeSwitch/>
@@ -82,11 +89,18 @@ const nav = ["Projects", "Wiki", "Log", "Research", "About"];
         <div class="drawer-top">
           <button class="drawer-close" type="button" aria-label="Close navigation" autofocus><Icon name="close" size={23}/></button>
         </div>
+        <a class="wordmark drawer-wordmark" href={path("/")} aria-label="grumpypug homepage">
+          <PugMark class="pug-mark" aria-hidden="true" focusable="false" />
+          <span>grumpypug</span>
+        </a>
         <nav aria-label="Site sections">
-          <a href={path("/")} aria-current={Astro.url.pathname===path("/")?"page":undefined}>Home</a>
-          {nav.map(name=><a href={path('/'+name.toLowerCase()+'/')} aria-current={section===name?'page':undefined}>{name}</a>)}
+          {nav.map(({name, href}) => <a href={href} aria-current={current(name)}>{name}</a>)}
         </nav>
-        <div class="drawer-preferences"><span>Dark mode</span><ThemeSwitch/></div>
+        <div class="drawer-preferences">
+          <small translate="no">© {new Date().getUTCFullYear()} grumpypug</small>
+          <LanguagePicker route={route} />
+          <ThemeSwitch/>
+        </div>
       </div>
       <button type="button" class="support-trigger drawer-support" aria-controls="support-options"><SupportLabel/></button>
     </dialog>
@@ -97,6 +111,8 @@ const nav = ["Projects", "Wiki", "Log", "Research", "About"];
           >Zero tracking</small>
       </div>
       <nav aria-label="Footer">
+        <LanguagePicker route={route} />
+        <a class="footer-platform" href={path("/privacy/")}>Privacy</a>
         <a class="footer-platform" href={contact} rel="noopener noreferrer"><Icon name="mail" size={14}/>{email?'Email':'Contact'}</a>
         {accounts.map(({label,url,brand})=>url?(
           <a class="footer-platform" href={url} rel="noopener noreferrer"><PlatformMark name={brand} size={14}/>{label}</a>

@@ -28,7 +28,7 @@ function bibText(value:string){return value.replace(/[{}]/g,"").replace(/([%&#_]
           {p.researchGate?<a href={p.researchGate} rel="noopener noreferrer">ResearchGate ↗</a>:<span title="No ResearchGate record yet">ResearchGate ↗</span>}
           {p.pdf && <a href={local(p.pdf)} rel="noopener noreferrer" aria-label={"PDF of "+p.title}>PDF</a>}
           {p.doi?<a href={"https://doi.org/"+p.doi} rel="noopener noreferrer">DOI ↗</a>:<span title="No DOI assigned">DOI</span>}
-          <button type="button" data-copy-citation hidden>Copy BibTeX</button><small role="status"></small>
+          <button type="button" data-copy-citation data-copy-label="Copy BibTeX" data-copied="Citation copied." data-copy-selected="Citation selected. Use your device’s copy command." hidden>Copy BibTeX</button><small role="status"></small>
         </div>
       </article>
     })}

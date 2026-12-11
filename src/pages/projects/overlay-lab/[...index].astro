@@ -56,6 +56,8 @@ const { Content } = await render(entry!);
   </section>
   <script>
     import { mountLab } from "../../../../web/src/Lab.jsx";
-    mountLab(document.getElementById("overlay-project"));
+    const host = document.getElementById("overlay-project");
+    host?.setAttribute("lang", "en");
+    mountLab(host);
   </script>
 </Base>

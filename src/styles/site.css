@@ -1006,3 +1006,32 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
   .phone-drawer[open] .drawer-sheet { animation:drawer-appear .16s ease-out; }
   @keyframes drawer-appear { from {transform:translateX(-45%);opacity:.35;} to {transform:translateX(0);opacity:1;} }
 }
+
+.language-picker { position:relative; font-size:.875rem; }
+.language-picker summary { cursor:pointer; padding:6px 0; }
+.language-picker ul {
+  position:absolute; bottom:100%; right:0; z-index:2; min-width:9rem;
+  margin:0 0 6px; padding:4px; list-style:none;
+  background:var(--bg-canvas); border:1px solid var(--border-hairline); border-radius:5px;
+}
+.language-picker a { display:block; padding:8px; white-space:nowrap; border-radius:4px; }
+.language-picker a:hover, .language-picker a[aria-current] { color:var(--ink-primary); background:var(--border-hairline); }
+@media (min-width:701px) and (max-width:980px) {
+  .header-row { gap:12px; }
+  .header-row .wordmark span { display:none; }
+  .header-row .full-nav { gap:clamp(10px,1.9vw,18px); }
+}
+@media (max-width:700px) {
+  .drawer-sheet { width:100%; }
+  .drawer-wordmark { align-self:flex-start; margin:0 0 0 max(28px,env(safe-area-inset-left)); min-height:36px; }
+  .phone-drawer nav { padding-top:4px; }
+  .drawer-preferences {
+    gap:10px; margin:auto 0 0;
+    padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
+    background:var(--bg-canvas);
+  }
+  .drawer-preferences > small { font-size:.78rem; color:var(--ink-muted); }
+  .drawer-preferences .language-picker { margin-left:auto; }
+  .drawer-preferences .theme-toggle { flex-shrink:0; }
+  .phone-drawer nav a[href^="https://genie3d."] { color:var(--accent); }
+}

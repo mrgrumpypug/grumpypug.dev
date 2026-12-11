@@ -41,3 +41,9 @@ The site publishes full-content RSS at `/rss.xml` and under each collection, JSO
 Add approved RSS or Atom sources to the `feeds` array in `feeds.config.json`. Each item accepts a URL string or an object with `url`, `collection` (log or wiki), and optional frontmatter `defaults`. For example, an entry can use `{"url":"https://example.org/releases.atom","collection":"wiki","defaults":{"tags":["Releases"]}}`. The checked-in list starts empty. Run `npm run ingest` to prepare local entries. The scheduled GitHub workflow carries entries forward in a draft PR and deduplicates by source identifier or URL. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so it can open the draft.
 
 Run `npm run test:publishing` to exercise feed conversion, deduplication, publishing modes and URL selection locally.
+
+## Site languages
+
+The production build renders English, Czech, Simplified Chinese and Traditional Chinese from the English pages and the catalogs in `translations/`. Run `npm run build` and `npm run preview` to test the locale URLs locally. Missing catalog entries fall back to their English text. Downloads, feeds, code examples and the interactive Overlay Lab remain in their original language.
+
+To prepare translations for new public copy, build with `npx astro build`, then run `node scripts/localize.mjs --segments` to list English strings. Copy only the public strings you want to send into a text file, one per line. With a DeepL API key in `DEEPL_API_KEY`, run `node scripts/translate-messages.mjs translations < new-public-copy.txt`. Review the generated changes before publishing. The same command accepts Genie3D’s `content/locales` directory if you supply its new public strings. The production sites use the checked-in catalogs and require no translation key.

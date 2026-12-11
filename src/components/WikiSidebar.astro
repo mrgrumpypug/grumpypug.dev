@@ -10,11 +10,13 @@ const entries = (await getCollection("wiki")).sort((a,b)=>a.data.title.localeCom
 const notes = entries.map(e=>({
   id:e.id, folder:wikiFolder(e), tags:e.data.tags,
   text:[e.data.title,e.data.description,...e.data.tags].join(" ").toLowerCase(),
+  keywords:[e.data.title,e.data.description,...e.data.tags],
   dates:[...new Set([e.data.date,e.data.updated].map(d=>d.toISOString().slice(0,10)))],
 }));
 const tags = [...new Set(notes.flatMap(n=>n.tags))].sort();
 ---
-<aside class="wiki-sidebar" aria-label="Wiki navigation and filters" data-wiki-index={path("/wiki/")} data-notes={JSON.stringify(notes)}>
+<aside class="wiki-sidebar" aria-label="Wiki navigation and filters" data-wiki-index={path("/wiki/")} data-notes={JSON.stringify(notes)} data-tag-labels={JSON.stringify(tags)}
+  data-note-count="{count} notes" data-filter-month-label="Filter by {month}" data-remove-filter="Remove {filter} filter">
   {active && <WikiSearch/>}
   <div class="wiki-sections">
     <details class="wiki-group" data-group="folders">
