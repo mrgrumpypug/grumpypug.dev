@@ -1035,3 +1035,8 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
   .drawer-preferences .theme-toggle { flex-shrink:0; }
   .phone-drawer nav a[href^="https://genie3d."] { color:var(--accent); }
 }
+
+@media (max-width:360px) {
+  .drawer-preferences { flex-wrap:wrap; }
+  .drawer-preferences .language-picker { margin-left:auto; }
+}
