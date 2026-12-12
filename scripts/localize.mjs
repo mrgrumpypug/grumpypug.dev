@@ -12,7 +12,10 @@ async function pages(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const items = await Promise.all(entries.map(item => {
     const file = path.join(directory, item.name);
-    if (item.isDirectory()) return pages(file);
+    if (item.isDirectory()) {
+      if (directory === output && locales.some(locale => locale.toLowerCase() === item.name)) return [];
+      return pages(file);
+    }
     return item.name === 'index.html' ? [file] : [];
   }));
   return items.flat();
@@ -114,7 +117,8 @@ function transform(document, locale, messages) {
   visit(document);
 }
 
-const scan = process.argv.includes('--segments');
+const jsonScan = process.argv.includes('--segments-json');
+const scan = jsonScan || process.argv.includes('--segments');
 const catalogs = scan ? {} : Object.fromEntries(await Promise.all(locales.slice(1).map(async locale => [
   locale, JSON.parse(await readFile(new URL(`../translations/${locale}.json`, import.meta.url), 'utf8')),
 ])));
@@ -132,4 +136,4 @@ for (const file of files) {
     await writeFile(destination, serialize(document));
   }
 }
-if (scan) process.stdout.write([...segments].join('\n') + '\n');
+if (scan) process.stdout.write(jsonScan ? JSON.stringify([...segments].sort(), null, 2) + '\n' : [...segments].join('\n') + '\n');
