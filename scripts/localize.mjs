@@ -43,13 +43,6 @@ function transform(document, locale, messages) {
     }
     return value === key ? raw : raw.replace(/\S(?:[\s\S]*\S)?/, () => value);
   }
-  function setCurrent(link) {
-    if (!link) return;
-    link.attrs = link.attrs.filter(item => item.name !== 'aria-current');
-    if (link.attrs.find(item => item.name === 'data-language')?.value === locale) {
-      link.attrs.push({ name: 'aria-current', value: 'true' });
-    }
-  }
   function visit(node) {
     if (node.nodeName === '#text') {
       const translated = translate(node.value);
@@ -105,10 +98,17 @@ function transform(document, locale, messages) {
       else attribute.value = localizeRoute(attribute.value, locale);
     }
     if (attr('translate')?.value === 'no') {
-      // The links inside the picker still need aria-current.
       if (node.tagName === 'ul') for (const child of node.childNodes ?? []) {
         const link = child.childNodes?.find(item => item.tagName === 'a');
-        setCurrent(link);
+        const language = link?.attrs.find(item => item.name === 'data-language')?.value;
+        if (!language) continue;
+        link.attrs = link.attrs.filter(item => item.name !== 'aria-current');
+        if (language === locale) {
+          link.attrs.push({ name: 'aria-current', value: 'true' });
+          const summary = node.parentNode.childNodes.find(item => item.tagName === 'summary');
+          const trigger = summary?.childNodes.find(item => item.attrs?.some(attribute => attribute.name === 'data-language-trigger'));
+          if (trigger) trigger.childNodes[0].value = link.childNodes[0].value;
+        }
       }
       return;
     }

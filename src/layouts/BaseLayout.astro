@@ -80,7 +80,10 @@ const current = (name: string): "page" | undefined => section === name || (name 
             {nav.map(({name, href}) => <a href={href} aria-current={current(name)}>{name}</a>)}
           </nav>
         </details>
-        <ThemeSwitch/>
+        <div class="site-preferences">
+          <LanguagePicker route={route} />
+          <ThemeSwitch/>
+        </div>
         <SupportMenu/>
       </div>
     </header>
@@ -98,8 +101,10 @@ const current = (name: string): "page" | undefined => section === name || (name 
         </nav>
         <div class="drawer-preferences">
           <small translate="no">© {new Date().getUTCFullYear()} grumpypug</small>
-          <LanguagePicker route={route} />
-          <ThemeSwitch/>
+          <div class="site-preferences">
+            <LanguagePicker route={route} />
+            <ThemeSwitch/>
+          </div>
         </div>
       </div>
       <button type="button" class="support-trigger drawer-support" aria-controls="support-options"><SupportLabel/></button>
@@ -111,7 +116,6 @@ const current = (name: string): "page" | undefined => section === name || (name 
           >Zero tracking</small>
       </div>
       <nav aria-label="Footer">
-        <LanguagePicker route={route} />
         <a class="footer-platform" href={path("/privacy/")}>Privacy</a>
         <a class="footer-platform" href={contact} rel="noopener noreferrer"><Icon name="mail" size={14}/>{email?'Email':'Contact'}</a>
         {accounts.map(({label,url,brand})=>url?(

@@ -929,7 +929,7 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
     grid-area:1/2; justify-self:start; justify-content:center;
     width:44px; height:60px; z-index:1; margin-left:var(--phone-gutter);
   }
-  .header-row > .wordmark span, .header-row > .theme-toggle { display:none; }
+  .header-row > .wordmark span, .header-row > .site-preferences { display:none; }
   .header-row > .wordmark .pug-mark { width:34px; }
   .header-row > .small-nav, .header-row > .drawer-trigger {
     grid-area:1/1; margin:8px 0 0 var(--phone-gutter); width:44px; height:44px; z-index:2;
@@ -1007,15 +1007,24 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
   @keyframes drawer-appear { from {transform:translateX(-45%);opacity:.35;} to {transform:translateX(0);opacity:1;} }
 }
 
-.language-picker { position:relative; font-size:.875rem; }
-.language-picker summary { cursor:pointer; padding:6px 0; }
+.site-preferences { display:flex; flex:none; align-items:center; gap:8px; }
+.language-picker { position:relative; font-size:.8125rem; }
+.language-picker summary {
+  display:flex; align-items:center; justify-content:center; gap:6px; min-width:48px; min-height:25px;
+  padding:0 8px; border:1px solid currentColor; border-radius:20px; line-height:1;
+}
+.language-picker summary::after {
+  content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1px 1px 0;
+  transform:translateY(-1px) rotate(45deg);
+}
+.language-picker[open] summary::after { transform:translateY(1px) rotate(225deg); }
 .language-picker ul {
-  position:absolute; bottom:100%; right:0; z-index:2; min-width:9rem;
-  margin:0 0 6px; padding:4px; list-style:none;
+  position:absolute; top:calc(100% + 6px); left:0; z-index:2; min-width:100%;
+  margin:0; padding:3px; list-style:none;
   background:var(--bg-canvas); border:1px solid var(--border-hairline); border-radius:5px;
 }
-.language-picker a { display:block; padding:8px; white-space:nowrap; border-radius:4px; }
-.language-picker a:hover, .language-picker a[aria-current] { color:var(--ink-primary); background:var(--border-hairline); }
+.language-picker a { display:grid; place-items:center; min-height:32px; border-radius:4px; }
+.language-picker a:is(:hover,[aria-current]) { color:var(--ink-primary); background:var(--border-hairline); }
 @media (min-width:701px) and (max-width:980px) {
   .header-row { gap:12px; }
   .header-row .wordmark span { display:none; }
@@ -1031,12 +1040,11 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
     background:var(--bg-canvas);
   }
   .drawer-preferences > small { font-size:.78rem; color:var(--ink-muted); }
-  .drawer-preferences .language-picker { margin-left:auto; }
-  .drawer-preferences .theme-toggle { flex-shrink:0; }
+  .drawer-preferences .site-preferences { margin-left:auto; }
+  .drawer-preferences .language-picker ul { top:auto; bottom:calc(100% + 6px); }
   .phone-drawer nav a[href^="https://genie3d."] { color:var(--accent); }
 }
 
 @media (max-width:360px) {
   .drawer-preferences { flex-wrap:wrap; }
-  .drawer-preferences .language-picker { margin-left:auto; }
 }

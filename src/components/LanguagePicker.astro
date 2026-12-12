@@ -2,17 +2,17 @@
 import { path } from "../site";
 const { route } = Astro.props;
 const locales = [
-  ["en", "English"],
-  ["cs", "Čeština"],
-  ["zh-Hans", "简体中文"],
-  ["zh-Hant", "繁體中文"],
+  ["en", "EN", "English"],
+  ["cs", "CS", "Čeština"],
+  ["zh-Hans", "简", "简体中文"],
+  ["zh-Hant", "繁", "繁體中文"],
 ];
 ---
-<details class="language-picker">
-  <summary>Language</summary>
+<details class="language-picker header-disclosure">
+  <summary><span class="sr-only">Language</span><span data-language-trigger translate="no">{locales[0][1]}</span></summary>
   <ul translate="no">
-    {locales.map(([locale, label]) => (
-      <li><a href={path(`/${locale.toLowerCase()}${route}`)} data-language={locale} aria-current={locale === "en" ? "true" : undefined} lang={locale} hreflang={locale}>{label}</a></li>
+    {locales.map(([locale, short, label]) => (
+      <li><a href={path(`/${locale.toLowerCase()}${route}`)} data-language={locale} aria-label={label} aria-current={locale === "en" ? "true" : undefined} lang={locale} hreflang={locale}>{short}</a></li>
     ))}
   </ul>
 </details>
