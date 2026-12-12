@@ -60,7 +60,7 @@ const current = (name: string): "page" | undefined => section === name || (name 
     <link rel="icon" href={path("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={path("/apple-touch-icon.png")} />
     <link rel="manifest" href={path("/site.webmanifest")} />
-    {import.meta.env.PROD && <script is:inline src={path("/js/language.js")}></script>}
+    {import.meta.env.PROD && <script is:inline type="module" src={path("/js/language.js")}></script>}
     <script is:inline defer src={path("/js/theme.js")}></script>
   </head><body>
     <a class="skip-main" href="#main">Skip to content</a>
