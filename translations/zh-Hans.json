@@ -259,5 +259,6 @@
   "Filter by {month}": "按 {month} 筛选",
   "Remove {filter} filter": "移除筛选条件 {filter}",
   "Citation copied.": "已复制引文。",
-  "Citation selected. Use your device’s copy command.": "已选中引文。请使用设备上的复制命令。"
+  "Citation selected. Use your device’s copy command.": "已选中引文。请使用设备上的复制命令。",
+  "High contrast": "高对比度"
 }

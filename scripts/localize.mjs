@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parse, serialize } from 'parse5';
 
 const output = 'dist';
-const locales = ['en', 'cs', 'zh-Hans', 'zh-Hant'];
+const locales = ['en', 'cs', 'fr', 'de', 'zh-Hans', 'zh-Hant'];
 const ignored = new Set(['script', 'style', 'svg', 'code', 'pre', 'astro-island']);
 const translatedAttributes = new Set(['aria-label', 'alt', 'placeholder', 'title']);
 const normalize = value => value.trim().replace(/\s+/g, ' ');
