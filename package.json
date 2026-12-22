@@ -5,6 +5,7 @@
     "web"
   ],
   "scripts": {
+    "check:translations": "node scripts/check-translations.mjs",
     "dev": "astro dev --host 0.0.0.0",
     "build": "node web/scripts/validate.mjs && astro build && node scripts/localize.mjs && node scripts/policy.mjs && node scripts/discovery.mjs",
     "preview": "astro preview --host 0.0.0.0",
