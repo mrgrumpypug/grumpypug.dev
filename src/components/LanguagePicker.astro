@@ -16,5 +16,9 @@ const locales = [
     {locales.map(([locale, short, label]) => (
       <li><a href={path(`/${locale.toLowerCase()}${route}`)} data-language={locale} aria-label={label} aria-current={locale === "en" ? "true" : undefined} lang={locale} hreflang={locale}>{short}</a></li>
     ))}
+    <li data-language-controls hidden>
+      <label><input type="checkbox" data-remember-language />Remember across sites</label>
+      <button type="button">Use browser language</button>
+    </li>
   </ul>
 </details>

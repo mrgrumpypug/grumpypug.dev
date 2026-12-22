@@ -99,6 +99,7 @@ function transform(document, locale, messages) {
     }
     if (attr('translate')?.value === 'no') {
       if (node.tagName === 'ul') for (const child of node.childNodes ?? []) {
+        if (child.attrs?.some(attr => attr.name === 'data-language-controls')) visit(child);
         const link = child.childNodes?.find(item => item.tagName === 'a');
         const language = link?.attrs.find(item => item.name === 'data-language')?.value;
         if (!language) continue;

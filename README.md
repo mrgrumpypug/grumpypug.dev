@@ -44,6 +44,14 @@ Run `npm run test:publishing` to exercise feed conversion, deduplication, publis
 
 ## Site languages
 
-The production build renders English, Czech, Simplified Chinese and Traditional Chinese from the English pages and the catalogs in `translations/`. Run `npm run build` and `npm run preview` to test the locale URLs locally. Missing catalog entries fall back to their English text. Downloads, feeds, code examples and the interactive Overlay Lab remain in their original language.
+The production build renders English, Czech, French, German, Simplified Chinese and Traditional Chinese from the English pages and the catalogs in `translations/`. Run `npm run build` and `npm run preview` to test the locale URLs locally. Missing catalog entries fall back to their English text. Downloads, feeds, code examples and the interactive Overlay Lab remain in their original language.
 
 To prepare translations for new public copy, build with `npx astro build`, then run `node scripts/localize.mjs --segments` to list English strings. Copy only the public strings you want to send into a text file, one per line. With a DeepL API key in `DEEPL_API_KEY`, run `node scripts/translate-messages.mjs translations < new-public-copy.txt`. Review the generated changes before publishing. The same command accepts Genie3D’s `content/locales` directory if you supply its new public strings. The production sites use the checked-in catalogs and require no translation key.
+
+## Language preference
+
+An explicit language in the URL takes precedence. On an unlocalized URL, the browser checks for a saved choice, then tries its ordered language list and falls back to English. No location lookup is involved.
+
+“Remember across sites” saves the current language and subsequent picker choices in the Secure, SameSite=Lax cookie `gp_language` for 180 days. Production uses `Domain=grumpypug.dev` and `Path=/`, so all subdomains receive the code. Keep it limited to public language codes. Never use it to identify or authenticate visitors. Unchecking the box clears the cookie. “Use browser language” also removes the language from the current URL. Preview hosts use a host-only cookie.
+
+Run `node --test scripts/locale.test.mjs` after changing the picker. Keep `locale-match.mjs` and `language-preference.mjs` in sync between the main site and Genie3D.

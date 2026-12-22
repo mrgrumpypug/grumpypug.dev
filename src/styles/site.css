@@ -1048,3 +1048,32 @@ a.platform-action:hover {color:var(--platform-ink);filter:brightness(.93);}
 @media (max-width:360px) {
   .drawer-preferences { flex-wrap:wrap; }
 }
+
+.language-picker ul {
+  left:auto;
+  right:0;
+  width:min(13rem, 70vw);
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  padding:6px;
+  white-space:normal;
+}
+.language-picker [data-language-controls] {
+  grid-column:1 / -1;
+  border-top:1px solid currentColor;
+  margin-top:4px;
+  padding-top:4px;
+}
+.language-picker label, .language-picker button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px;
+  min-height:40px;
+  cursor:pointer;
+  font:inherit;
+  color:inherit;
+  text-align:left;
+}
+.language-picker input { flex:none; width:16px; height:16px; }
+.language-picker button { background:none; border:none; text-decoration:underline; text-underline-offset:3px; }
