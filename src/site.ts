@@ -1,5 +1,11 @@
 const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const path = (route: string) => root + "/" + route.replace(/^\//, "");
+export const products = [
+  { id: "genie-3d", name: "Genie3D", href: "https://genie3d.grumpypug.dev/" },
+  { id: "pinpoint", name: "Pinpoint", href: "https://pinpoint.grumpypug.dev/" },
+];
+export const projectHref = (id: string, destination?: string) =>
+  destination?.startsWith("https://") ? destination : path(destination || "/projects/" + id + "/");
 export const remarkEnabled = import.meta.env.PUBLIC_REMARK_ENABLED === "true";
 export const email = (import.meta.env.PUBLIC_CONTACT_EMAIL || "").trim();
 export const contact = email ? "mailto:" + email : path("/about/#contact");

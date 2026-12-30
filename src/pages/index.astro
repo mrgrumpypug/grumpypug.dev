@@ -4,7 +4,7 @@ import Base from "../layouts/BaseLayout.astro";
 import ProjectIndex from "../components/ProjectIndex.astro";
 import MeshStudy from "../components/MeshStudy.astro";
 import Icon from "../components/Icon.astro";
-import { path, contact, dateLabel } from "../site";
+import { path, contact, dateLabel, products } from "../site";
 const notes = [
   ...(await getCollection("wiki")),
   ...(await getCollection("log")),
@@ -20,9 +20,12 @@ const notes = [
         deterministic neuro-symbolic AI systems for consumer hardware.
       </p>
       <div class="hero-actions">
-        <a class="primary-link" href="https://genie3d.grumpypug.dev/"
-          >Visit Genie3D <Icon name="arrow" size={16} /></a
-        ><a class="contact-link" href={contact} rel="noopener noreferrer"
+        <div class="product-links">
+          {products.map(({ name, href }) => (
+            <a class="primary-link" href={href}>Visit {name} <Icon name="arrow" size={16} /></a>
+          ))}
+        </div>
+        <a class="contact-link" href={contact} rel="noopener noreferrer"
           ><Icon name="mail" size={16} />Contact</a>
       </div>
     </div><MeshStudy />

@@ -19,7 +19,7 @@
 /* Project plates */
 .project-gallery { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; }
 .project-tile {
-  grid-column: span 5; min-width: 0; border: 1px solid var(--border-hairline);
+  grid-column: span 6; min-width: 0; border: 1px solid var(--border-hairline);
   border-radius: 6px; overflow: hidden; display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
   background: var(--bg-canvas);
 }
@@ -29,7 +29,7 @@
 .project-tile > .study-media { border-right: 1px solid var(--border-hairline); }
 .project-tile:not(.flagship):not(.strip) { display: flex; flex-direction: column; }
 .project-tile:not(.flagship):not(.strip) > .study-media { height: clamp(88px, 9.5vw, 145px); border-right: 0; border-bottom: 1px solid var(--border-hairline); }
-.project-tile.flagship { grid-column: span 7; grid-row: span 2; display: flex; flex-direction: column; }
+.project-tile.flagship { display: flex; flex-direction: column; }
 .flagship > .study-media { width: 100%; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--border-hairline); }
 .tile-content { padding: clamp(16px,1.6vw,24px); display:flex; flex-direction: column; align-items:flex-start; gap: 7px; }
 .tile-content h2 { font-size: clamp(1.45rem,2.1vw,2rem); letter-spacing: -.045em; line-height: 1.12; }
@@ -38,7 +38,8 @@
 .flagship .tile-content { flex: 1; padding: clamp(19px,2.3vw,34px); gap: 12px; }
 .flagship h2 { font-size: clamp(2rem,4vw,3.8rem); }
 .flagship p { max-width: 47ch; font-size: 1.12rem; }
-.flagship .action-link { margin-top: auto; padding-top: 12px; }
+.flagship .stack-tags { margin-top: auto; }
+.flagship .action-link { padding-top: 12px; }
 .prototype::before { content:""; display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--accent); vertical-align:middle; }
 .stack-tags { margin: 3px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; list-style:none; }
 .stack-tags li { font-size: .73rem; border: 1px solid var(--border-hairline); border-radius: 4px; padding: 1px 6px; color: var(--ink-muted); }

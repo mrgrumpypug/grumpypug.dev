@@ -2,7 +2,7 @@ import { getCollection, render } from "astro:content";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import sanitize from "sanitize-html";
 import { names } from "../content/config";
-import { path } from "../site";
+import { path, projectHref } from "../site";
 
 const xml = (value: string) =>
   value
@@ -25,8 +25,9 @@ export async function getStaticPaths() {
   for (const entry of entries) {
     const { id, collection, data } = entry;
     const slug = collection + "/" + id;
-    const destination = collection === "projects" ? data.destination : undefined;
-    const url = absolute(destination || "/" + slug + "/");
+    const url = collection === "projects"
+      ? new URL(projectHref(id, data.destination), origin).href
+      : absolute("/" + slug + "/");
     const raw = absolute("/" + slug + ".md");
     const markdown =
       "# " +

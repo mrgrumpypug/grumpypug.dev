@@ -11,7 +11,7 @@ import PugMark from "../assets/pug-mark.svg";
 import JsonLd from "../components/JsonLd.astro";
 import Icon from "../components/Icon.astro";
 import LanguagePicker from "../components/LanguagePicker.astro";
-import { path, accounts, contact, email } from "../site";
+import { path, accounts, contact, email, products } from "../site";
 const {
   title,
   description = "An independent engineering notebook on local software, geometry and verifiable AI systems.",
@@ -25,7 +25,7 @@ const canonical = entry?.data.canonicalUrl || new URL(path(route), Astro.site).h
 const image = new URL(path("/og"+route+"card.png"), Astro.site).href;
 const nav = [
   { name: "Home", href: path("/") },
-  { name: "Genie3D", href: "https://genie3d.grumpypug.dev/" },
+  ...products,
   ...["Projects", "Wiki", "Log", "Research", "About"].map(name => ({ name, href: path("/" + name.toLowerCase() + "/") })),
 ];
 const current = (name: string): "page" | undefined => section === name || (name === "Home" && route === "/") ? "page" : undefined;
