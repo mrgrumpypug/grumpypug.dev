@@ -1,5 +1,5 @@
 import { config, collection, fields } from "@keystatic/core";
-import { categories, researchTypes } from "./src/content/config";
+import { categories, projectDestinationPattern, researchTypes } from "./src/content/config";
 
 const text = (label: string, required = false) =>
   fields.text({ label, validation: { isRequired: required } });
@@ -64,7 +64,7 @@ export default config({
         action: text("Action label", true),
         icon: text("Icon", true),
         thumbnail: link("Thumbnail path", pathPattern),
-        destination: link("Destination", pathPattern),
+        destination: link("Destination", projectDestinationPattern),
       },
     }),
     wiki: collection({

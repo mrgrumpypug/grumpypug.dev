@@ -10,8 +10,8 @@ const studies: Record<string,string> = {"genie-3d":"genie",brickgenius:"brick","
   <section class="section-page">
     <header class="page-intro"><h1>Projects</h1><p>Desktop tools, geometry research and working prototypes from the notebook.</p></header>
     <div class="project-gallery">
-      {projects.map((p,i)=><article class:list={["project-tile", {flagship: i===0, strip: !!p.destination}]}>
-        <StudyMedia thumbnail={p.thumbnail} fallback={studies[p.id]} eager={i===0}/>
+      {projects.map(p=><article class:list={["project-tile", {flagship: p.featured, strip: !p.featured && !!p.destination}]}>
+        <StudyMedia thumbnail={p.thumbnail} fallback={studies[p.id]} eager={p.featured}/>
         <div class="tile-content">
           <span class:list={["status-tag",{prototype:p.status==="Prototype"}]}>{p.status}</span>
           <h2><a href={p.url}>{p.title}</a></h2>

@@ -19,6 +19,7 @@ const webUrl = z
   .url()
   .regex(/^https?:\/\//i);
 const localPath = z.string().regex(/^\/(?!\/)[^\\]*$/);
+export const projectDestinationPattern = /^(?:\/(?!\/)[^\\]*|https:\/\/(?:genie3d|pinpoint)\.grumpypug\.dev\/)$/;
 const date = z.coerce.date();
 const common = z.object({
   title: z.string().trim().min(1),
@@ -41,7 +42,7 @@ export const schemas = {
     icon: z.string(),
     order: z.number(),
     thumbnail: localPath.optional(),
-    destination: localPath.optional(),
+    destination: z.string().regex(projectDestinationPattern).optional(),
   }),
   wiki: note,
   log: note.extend({

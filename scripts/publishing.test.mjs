@@ -10,6 +10,19 @@ import { changedUrls } from "./indexnow.mjs";
 import { Repository } from "../mcp/grumpypug-mcp/github.ts";
 import { schemas } from "../src/content/config.ts";
 
+test("project destinations accept local paths and the two product homepages only", async () => {
+  const { frontmatter } = parseDocument(await readFile(new URL("../src/content/projects/pinpoint.md", import.meta.url), "utf8"));
+  const project = schemas.projects.strict().parse(frontmatter);
+  assert.equal(project.destination, "https://pinpoint.grumpypug.dev/");
+  const destination = schemas.projects.shape.destination;
+  for (const url of ["/wiki/architecture/", "https://genie3d.grumpypug.dev/"]) {
+    assert.ok(destination.safeParse(url).success, url);
+  }
+  for (const url of ["//example.com", "/\\example.com", "https://example.com/", "http://pinpoint.grumpypug.dev/", "https://pinpoint.grumpypug.dev.example.com/"]) {
+    assert.equal(destination.safeParse(url).success, false, url);
+  }
+});
+
 test("RSS and Atom imports retain links, remove active HTML and deduplicate by GUID or URL", async () => {
   const base = "https://example.org/";
   const rows = await feedItems(
